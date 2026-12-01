@@ -5,12 +5,14 @@
 package org.ldram.common.ldraw.util;
 
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 import org.ldram.common.ldraw.file.BlankFileLine;
 import org.ldram.common.ldraw.file.Comment;
 import org.ldram.common.ldraw.file.LDrawFileLine;
 import org.ldram.common.ldraw.file.extensions.ProjectFileExtensionHandler;
+import org.ldram.common.ldraw.file.extensions.StandardLDrawExtensionHandler;
 
 public class ExtensionsServer {
 
@@ -19,6 +21,7 @@ public class ExtensionsServer {
 	static {
 		// force standard extensions to load
 		ProjectFileExtensionHandler.register();
+		StandardLDrawExtensionHandler.register();
 	}
 
 	public static LDrawFileLine parseComment(Comment comment) {
@@ -29,17 +32,25 @@ public class ExtensionsServer {
 			return comment;
 		}
 		String[] parsedComment = LDrawFileReader.tokenizeLine(comment.getComment());
-		ExtensionHandler handler = (ExtensionHandler) handlerMap.get(parsedComment[0]);
-		if (handler != null) {
-			return handler.parseComment(comment.getComment(), parsedComment);
-		} else {
+		if (parsedComment.length == 0) {
 			return comment;
 		}
+		ExtensionHandler handler = handlerMap.get(parsedComment[0].toUpperCase(Locale.ROOT));
+		if (handler != null) {
+			Comment parsed = handler.parseComment(comment.getComment(), parsedComment);
+			if (parsed != null) {
+				parsed.setSourceLineNumber(comment.getSourceLineNumber());
+				parsed.setRawLine(comment.getRawLine());
+				return parsed;
+			}
+		}
+		return comment;
 	}
 
 	public static void registerHandler(String type, ExtensionHandler handler) throws TypeReregisteredWarning {
-		boolean reregistration = handlerMap.containsKey(type);
-		handlerMap.put(type, handler);
+		String key = type.toUpperCase(Locale.ROOT);
+		boolean reregistration = handlerMap.containsKey(key);
+		handlerMap.put(key, handler);
 		if (reregistration) {
 			throw new TypeReregisteredWarning();
 		}

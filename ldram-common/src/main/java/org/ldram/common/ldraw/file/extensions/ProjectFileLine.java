@@ -18,7 +18,11 @@ public class ProjectFileLine extends Comment {
 
 	public ProjectFileLine(String comment) {
 		this.setLineType(LDrawLineType.COMMENT);
-		fileName = comment.substring(ProjectFileExtensionHandler.FILE.length()).trim();
+		String rawName = comment.substring(ProjectFileExtensionHandler.FILE.length()).trim();
+		if (rawName.length() >= 2 && rawName.startsWith("\"") && rawName.endsWith("\"")) {
+			rawName = rawName.substring(1, rawName.length() - 1).trim();
+		}
+		fileName = rawName;
 	}
 
 	/*

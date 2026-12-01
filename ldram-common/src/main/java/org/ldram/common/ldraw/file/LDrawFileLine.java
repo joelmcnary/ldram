@@ -16,6 +16,10 @@ public abstract class LDrawFileLine {
 
 	private LDrawLineType lineType;
 
+	private transient int sourceLineNumber;
+
+	private transient String rawLine;
+
 	public abstract String getLine();
 
 	public abstract void readFromLine(String[] line);
@@ -36,6 +40,8 @@ public abstract class LDrawFileLine {
 
 	protected void fillCopy(LDrawFileLine that) {
 		that.setLineType(this.getLineType());
+		that.setSourceLineNumber(this.getSourceLineNumber());
+		that.setRawLine(this.getRawLine());
 		return;
 	}
 

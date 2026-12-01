@@ -17,6 +17,7 @@ public class RenderingService implements JobHandler<RenderingJobInstructions> {
 
 	public static final String IMAGE_2D_RENDER = "Image2D";
 	public static final String L3P_POV_RENDER = "L3P-POV";
+	public static final String L4P_POV_RENDER = "L4P-POV";
 
 	private static Map<String, RenderJobHandler> handlerMap;
 
@@ -24,6 +25,7 @@ public class RenderingService implements JobHandler<RenderingJobInstructions> {
 		handlerMap = new HashMap<>();
 		RenderingService.registerHandler(IMAGE_2D_RENDER, new ImageJobRenderer());
 		RenderingService.registerHandler(L3P_POV_RENDER, new L3PPOVJobRenderer());
+		RenderingService.registerHandler(L4P_POV_RENDER, new L4PPOVJobRenderer());
 	}
 
 	public static void registerHandler(String type, RenderJobHandler handler) {

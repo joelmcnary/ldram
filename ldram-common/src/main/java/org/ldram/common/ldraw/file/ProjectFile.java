@@ -5,6 +5,7 @@
 package org.ldram.common.ldraw.file;
 
 import java.util.List;
+import java.util.Locale;
 
 import org.ldram.common.ldraw.file.extensions.ProjectFileLine;
 
@@ -12,27 +13,60 @@ public class ProjectFile {
 
 	public java.util.List<LDrawFile> contentFiles = new java.util.ArrayList<LDrawFile>();
 	public java.util.Map<String, LDrawFile> filesIndex = new java.util.HashMap<String, LDrawFile>();
+	private final java.util.Map<String, LDrawFile> normalizedFilesIndex = new java.util.HashMap<String, LDrawFile>();
+
+	public static String normalizeFileName(String fileName) {
+		if (fileName == null) {
+			return null;
+		}
+		String normalized = fileName.trim();
+		if (normalized.length() >= 2 && normalized.startsWith("\"") && normalized.endsWith("\"")) {
+			normalized = normalized.substring(1, normalized.length() - 1).trim();
+		}
+		return normalized.replace('\\', '/').toLowerCase(Locale.ROOT);
+	}
 
 	public void addFile(LDrawFile subFile) {
 		contentFiles.add(subFile);
 		filesIndex.put(subFile.getFileName(), subFile);
+		String normalized = normalizeFileName(subFile.getFileName());
+		if (normalized != null) {
+			normalizedFilesIndex.put(normalized, subFile);
+		}
 	}
 
 	public void removeFile(LDrawFile subFile) {
 		contentFiles.remove(subFile);
 		filesIndex.remove(subFile.getFileName());
+		String normalized = normalizeFileName(subFile.getFileName());
+		if (normalized != null) {
+			normalizedFilesIndex.remove(normalized);
+		}
 	}
 
 	public List<LDrawFile> getSubFiles() {
 		return contentFiles;
 	}
 
+	public LDrawFile getMainFile() {
+		return contentFiles.isEmpty() ? null : contentFiles.get(0);
+	}
+
 	public boolean containsFile(String fileName) {
-		return filesIndex.containsKey(fileName);
+		if (filesIndex.containsKey(fileName)) {
+			return true;
+		}
+		String normalized = normalizeFileName(fileName);
+		return normalized != null && normalizedFilesIndex.containsKey(normalized);
 	}
 
 	public LDrawFile getFile(String fileName) {
-		return filesIndex.get(fileName);
+		LDrawFile exact = filesIndex.get(fileName);
+		if (exact != null) {
+			return exact;
+		}
+		String normalized = normalizeFileName(fileName);
+		return normalized != null ? normalizedFilesIndex.get(normalized) : null;
 	}
 
 	public LDrawFile duplicateFile(LDrawFile fileToDuplicate, String newName) {

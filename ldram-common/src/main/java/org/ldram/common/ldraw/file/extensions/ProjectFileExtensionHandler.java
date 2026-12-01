@@ -30,9 +30,9 @@ public class ProjectFileExtensionHandler implements ExtensionHandler {
 	}
 
 	public Comment parseComment(String comment, String[] parsedComment) {
-		if (FILE.equals(parsedComment[0])) {
+		if (FILE.equalsIgnoreCase(parsedComment[0])) {
 			return new ProjectFileLine(comment);
-		} else if (NOFILE.equals(parsedComment[0])) {
+		} else if (NOFILE.equalsIgnoreCase(parsedComment[0])) {
 			return new ProjectNoFileLine();
 		}
 		return null;

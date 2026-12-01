@@ -21,6 +21,10 @@
 			<artifactId>ldram-common</artifactId>
 		</dependency>
 		<dependency>
+			<groupId>org.ldram</groupId>
+			<artifactId>ldram-l4p</artifactId>
+		</dependency>
+		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
 		</dependency>

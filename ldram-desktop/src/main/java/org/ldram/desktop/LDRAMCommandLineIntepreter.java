@@ -1,122 +1,155 @@
 /*
  * Part of the LDRAM suite of tools
- * Copyright (c) 2022 Joel McNary
+ * Copyright (c) 2026 Joel McNary
  */
 package org.ldram.desktop;
 
 import java.io.File;
 import java.io.IOException;
-
-import org.apache.commons.cli.CommandLine;
-import org.apache.commons.cli.CommandLineParser;
-import org.apache.commons.cli.DefaultParser;
-import org.apache.commons.cli.Options;
-import org.apache.commons.cli.ParseException;
+import java.io.PrintWriter;
 
 import lombok.Getter;
 
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
+import picocli.CommandLine.Parameters;
+
 public class LDRAMCommandLineIntepreter {
+
+	@Command(name = "ldram", description = "LDRAM - LDraw Animation Maker")
+	static class CliOptions {
+
+		@Option(names = { "-i",
+					"--image" }, description = "Triggers Image animation mode (moving flat images instead of 3d objects).")
+		boolean imageMode;
+
+		@Option(names = { "-b",
+					"--buildDir" }, description = "The name of the build directory in which to generate LDRAW frame files.")
+		File buildDir;
+
+		@Option(names = { "-r", "--fps" }, description = "Frame Rate (Frames per second).")
+		Double fps;
+
+		@Option(names = { "-o",
+					"--outputDir" }, description = "The name of the directory in which to put the final frame image files.")
+		File outputDir;
+
+		@Option(names = { "-sf", "--startFrame" }, description = "The frame number to start rendering at. Defaults to 0.")
+		Long startFrame;
+
+		@Option(names = { "-ef",
+					"--endFrame" }, description = "The frame number at which to end rendering. Defaults to the last frame.")
+		Long endFrame;
+
+		@Option(names = { "-m", "--movieFile" }, description = "The name of the file to write as a movie file.")
+		File movieFile;
+
+		@Option(names = { "-a", "--audioFile" }, description = "The name of the file to use as an audio file.")
+		File audioFile;
+
+		@Option(names = { "-k", "--keep" }, description = "Do not delete intermediate files.")
+		boolean keep;
+
+		@Option(names = { "-g", "--gui" }, description = "Use the graphical user interface.")
+		boolean gui;
+
+		@Option(names = { "-sk", "--skipFrame" }, description = "Only process every <x> frames.")
+		Long skipFrame;
+
+		@Option(names = { "-rr", "--remoteRender" }, description = "Remote rendering instruction location.")
+		File remoteRender;
+
+		@Option(names = { "-h", "--height" }, description = "The height in pixels of each frame.")
+		Integer height;
+
+		@Option(names = { "-w", "--width" }, description = "The width in pixels of each frame.")
+		Integer width;
+
+		@Option(names = { "--help" }, usageHelp = true, description = "Display this help message.")
+		boolean helpRequested;
+
+		@Parameters(index = "0", arity = "0..1", paramLabel = "SCRIPT", description = "Input LDRAM animation script file.")
+		File script;
+	}
 
 	@Getter
 	private boolean userInterfaceGraphical;
 
-	public LDRAMParameters buildDataFromCommandLine(String[] args) throws IOException, ParseException {
-		Options options = this.buildOptions();
-		CommandLineParser parser = new DefaultParser();
-		CommandLine aLine = parser.parse(options, args);
-		LDRAMParameters data = this.setOptions(aLine);
-		return data;
+	@Getter
+	private boolean helpRequested;
+
+	public LDRAMParameters buildDataFromCommandLine(String[] args) throws IOException {
+		CliOptions options = new CliOptions();
+		CommandLine cmd = new CommandLine(options);
+		cmd.setPosixClusteredShortOptionsAllowed(false);
+		cmd.parseArgs(args == null ? new String[0] : args);
+
+		this.helpRequested = options.helpRequested;
+		this.userInterfaceGraphical = options.gui;
+
+		if (options.helpRequested) {
+			return new LDRAMParameters();
+		}
+
+		return buildParameters(options);
 	}
 
-	private Options buildOptions() {
-		// create the Options
-		Options options = new Options();
-		options.addOption("i", "image", false,
-				"Triggers Image animation mode (moving flat images instead of 3d objects)");
-		options.addOption("b", "buildDir", true,
-				"the name of the build directory in which to generate LDRAW frame files.");
-		options.addOption("r", "fps", true, "Frame Rate (Frames per second).");
-		options.addOption("o", "outputDir", true,
-				"The name of the directory in which to put the final frame image fles.");
-		options.addOption("sf", "startFrame", true, "The frame number to start rendering at.  Deafults to 0");
-		options.addOption("ef", "endFrame", true,
-				"The frame number at which to end rendering.  Defaults to the last frame.");
-		options.addOption("m", "movieFile", true, "The Name of the file to write as a movie file.");
-		options.addOption("a", "audioFile", true, "The Name of the file to use as an audio file.");
-		options.addOption("k", "keep", false, "Do not delete intermediate files.");
-		options.addOption("g", "gui", false, "Use the graphical user interface.");
-		options.addOption("sk", "skipFrame", true, "Only process every <x> frames.");
-		options.addOption("rr", "remoteRender", true, "Remote Rendering instruction location.");
-		options.addOption("h", "height", true, "The height in pixels of each frame.");
-		options.addOption("w", "width", true, "The width in pixels of each frame.");
-
-		return options;
+	public static void printUsage(PrintWriter out) {
+		CommandLine cmd = new CommandLine(new CliOptions());
+		cmd.usage(out);
 	}
 
-	private LDRAMParameters setOptions(CommandLine aLine) throws IOException {
+	private LDRAMParameters buildParameters(CliOptions options) throws IOException {
 		LDRAMParameters params = new LDRAMParameters();
 
-		if (aLine.hasOption("b")) {
-			String buildDirName = aLine.getOptionValue("b");
-			params.setLDRAMFrameDirectory(new File(buildDirName));
+		if (options.buildDir != null) {
+			params.setLDRAMFrameDirectory(options.buildDir);
 		} else {
 			params.setLDRAMFrameDirectory(new File("."));
 		}
-		if (aLine.hasOption("i")) {
+		if (options.imageMode) {
 			params.setImageMode(true);
 		}
-		if (aLine.hasOption("r")) {
-			String frameRate = aLine.getOptionValue("r");
-			params.setFramesPerSecond(Double.parseDouble(frameRate));
+		if (options.fps != null) {
+			params.setFramesPerSecond(options.fps.doubleValue());
 		}
-		if (aLine.hasOption("o")) {
-			String outputDirName = aLine.getOptionValue("o");
-			params.setRenderedFrameDirectory(new File(outputDirName));
+		if (options.outputDir != null) {
+			params.setRenderedFrameDirectory(options.outputDir);
 		}
-		if (aLine.hasOption("sf")) {
-			String value = aLine.getOptionValue("sf");
-			Long startFrame = Long.valueOf(value);
-			params.setStartRenderFrame(startFrame);
+		if (options.startFrame != null) {
+			params.setStartRenderFrame(options.startFrame);
 		}
-		if (aLine.hasOption("ef")) {
-			String value = aLine.getOptionValue("ef");
-			Long endFrame = Long.valueOf(value);
-			params.setEndRenderFrame(endFrame);
+		if (options.endFrame != null) {
+			params.setEndRenderFrame(options.endFrame);
 		}
-		if (aLine.hasOption("m")) {
-			params.setMovieFile(new File(aLine.getOptionValue("m")));
+		if (options.movieFile != null) {
+			params.setMovieFile(options.movieFile);
 		}
-		if (aLine.hasOption("a")) {
-			params.setAudioTrack(new File(aLine.getOptionValue("a")));
+		if (options.audioFile != null) {
+			params.setAudioTrack(options.audioFile);
 		}
-		if (aLine.hasOption("w")) {
-			params.setImageWidth(Integer.parseInt(aLine.getOptionValue("w")));
+		if (options.width != null) {
+			params.setImageWidth(options.width.intValue());
 		}
-		if (aLine.hasOption("h")) {
-			params.setImageHeight(Integer.parseInt(aLine.getOptionValue("h")));
+		if (options.height != null) {
+			params.setImageHeight(options.height.intValue());
 		}
-		if (aLine.hasOption("k")) {
+		if (options.keep) {
 			params.setKeepIntermediate(true);
 		}
-		if (aLine.hasOption("g")) {
-			this.userInterfaceGraphical = true;
-		}
-		if (aLine.hasOption("rr")) {
+		if (options.remoteRender != null) {
 			params.setRemoteRender(true);
-			params.setRemoteRendererMonitorLocation(new File(aLine.getOptionValue("rr")));
+			params.setRemoteRendererMonitorLocation(options.remoteRender);
 		}
-		if (aLine.hasOption("sk")) {
-			String value = aLine.getOptionValue("sk");
-			Long skipFrames = Long.valueOf(value);
-			params.setSkipFrames(skipFrames);
+		if (options.skipFrame != null) {
+			params.setSkipFrames(options.skipFrame);
 		}
-		String[] args = aLine.getArgs();
-		if (!this.userInterfaceGraphical && (args == null || args.length == 0)) {
+		if (!this.userInterfaceGraphical && options.script == null) {
 			throw new IOException("No input file given");
 		}
-		if (args != null && args.length > 0) {
-			String inputFileName = args[0];
-			params.setScript(new File(inputFileName));
+		if (options.script != null) {
+			params.setScript(options.script);
 		}
 		return params;
 	}

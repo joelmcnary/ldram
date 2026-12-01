@@ -5,17 +5,250 @@
 package org.ldram.l4p.cli;
 
 import java.io.File;
+import java.io.PrintWriter;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 import org.ldram.common.ldraw.graphics.ThreeDPoint;
 import org.ldram.l4p.api.L4PConfig;
 import org.ldram.l4p.camera.LightSpec;
 
+import picocli.CommandLine;
+import picocli.CommandLine.Command;
+import picocli.CommandLine.ITypeConverter;
+import picocli.CommandLine.Model.OptionSpec;
+import picocli.CommandLine.Option;
+import picocli.CommandLine.Parameters;
+import picocli.CommandLine.ParseResult;
+
+/**
+ * Picocli-backed parser for L4P / L3P v1.4 command-line options. Supports both
+ * classic L3P attached option syntax (e.g., {@code -cg30,-45,0}, {@code -q3},
+ * {@code -fg}, {@code -sw0.5}) and standard Picocli {@code =}/space-separated
+ * syntax (e.g., {@code -cg=30,-45,0}, {@code -q 3}).
+ */
 public final class L4PCliParser {
 
+	static class ThreeDPointConverter implements ITypeConverter<ThreeDPoint> {
+		@Override
+		public ThreeDPoint convert(String value) {
+			String[] parts = value.split(",");
+			if (parts.length != 3) {
+				throw new CommandLine.TypeConversionException("Expected x,y,z coordinates: " + value);
+			}
+			return new ThreeDPoint(Double.parseDouble(parts[0].trim()), Double.parseDouble(parts[1].trim()),
+					Double.parseDouble(parts[2].trim()));
+		}
+	}
+
+	@Command(name = "l4p", mixinStandardHelpOptions = false, description = "L4P v1.0 - LDraw to POV-Ray Converter (L3P v1.4 compatible)")
+	static class L4PCliSpec {
+
+		// Help
+		@Option(names = { "-h", "--help", "-?",
+					"/?" }, usageHelp = true, description = "Show this help message and exit.")
+		boolean helpRequested;
+
+		// Input / Output & Environment
+		@Option(names = "-o", description = "Overwrite existing output file.")
+		boolean overwrite;
+
+		@Option(names = "-ldd", paramLabel = "<dir>", description = "LDraw library directory (overrides LDRAWDIR).")
+		File ldrawDir;
+
+		@Option(names = "-ldc", arity = "0..1", fallbackValue = "", paramLabel = "<file>", description = "Custom ldconfig.ldr path, or empty to disable.")
+		String ldConfigPath;
+
+		@Option(names = "-noldc", description = "Disable loading ldconfig.ldr.")
+		boolean disableLdConfig;
+
+		// Camera
+		@Option(names = "-cg", paramLabel = "<lat,lon[,r]>", description = "Camera globe coordinates (default 30,45,0).")
+		String cameraGlobe;
+
+		@Option(names = "-cc", paramLabel = "<x,y,z>", description = "Camera Cartesian location.")
+		ThreeDPoint cameraLocation;
+
+		@Option(names = "-cla", paramLabel = "<x,y,z>", description = "Camera look_at point.")
+		ThreeDPoint cameraLookAt;
+
+		@Option(names = "-ca", paramLabel = "<angle>", description = "Horizontal viewing angle in degrees (default 67.3801).")
+		Double cameraAngle;
+
+		@Option(names = "-car", paramLabel = "<ratio>", description = "Camera aspect ratio (default 1.3333).")
+		Double cameraAspectRatio;
+
+		@Option(names = "-cra", paramLabel = "<angle>", description = "Camera roll angle in degrees.")
+		Double cameraRollAngle;
+
+		@Option(names = "-csky", paramLabel = "<x,y,z>", description = "Camera sky vector (default 0,-1,0).")
+		ThreeDPoint cameraSky;
+
+		@Option(names = "-cpct", arity = "0..1", fallbackValue = "", paramLabel = "<pct>", description = "Camera percentage back.")
+		String cameraPercentBack;
+
+		@Option(names = "-co", arity = "0..1", fallbackValue = "", paramLabel = "[scale]", description = "Orthographic camera (with optional scale).")
+		String orthographic;
+
+		@Option(names = "-csa", paramLabel = "<deg>", description = "Stereo camera angle in degrees (default 5).")
+		Double stereoAngle;
+
+		@Option(names = "-csl", description = "Stereo left-eye view.")
+		boolean stereoLeft;
+
+		@Option(names = "-csr", description = "Stereo right-eye view.")
+		boolean stereoRight;
+
+		@Option(names = "-nc", description = "Suppress default camera.")
+		boolean suppressCamera;
+
+		@Option(names = "-ic", arity = "0..1", fallbackValue = "", paramLabel = "[file]", description = "Suppress camera or include camera file.")
+		String cameraInclude;
+
+		// Lights
+		@Option(names = "-lg", paramLabel = "<lat,lon[,r][,col]>", description = "Light globe position (repeatable).")
+		List<String> globeLights;
+
+		@Option(names = "-lc", paramLabel = "<x,y,z[,col]>", description = "Light Cartesian position (repeatable).")
+		List<String> cartesianLights;
+
+		@Option(names = "-ld", description = "Include default lights in addition to custom lights.")
+		boolean includeDefaultLights;
+
+		@Option(names = "-lsl", description = "Make lights shadowless.")
+		boolean shadowlessLights;
+
+		@Option(names = "-nl", description = "Suppress lights.")
+		boolean suppressLights;
+
+		@Option(names = "-il", arity = "0..1", fallbackValue = "", paramLabel = "[file]", description = "Suppress lights or include lights file.")
+		String lightsInclude;
+
+		// Background & Floor
+		@Option(names = "-b", arity = "0..1", fallbackValue = "", paramLabel = "[color]", description = "Background color.")
+		String backgroundColor;
+
+		@Option(names = "-f", arity = "0..1", fallbackValue = "", paramLabel = "[g|w|c|col]", description = "Floor plane (-f/-fg grey, -fw white, -fc checkered, -f<col>).")
+		String floorOption;
+
+		// Geometry, Quality & Materials
+		@Option(names = "-sw", paramLabel = "<width>", description = "Seam width in LDU (default 0.5).")
+		Double seamWidth;
+
+		@Option(names = "-q", paramLabel = "<0..4>", description = "Quality level 0..4 (default 2).")
+		Integer quality;
+
+		@Option(names = "-bu", arity = "0..1", fallbackValue = "", paramLabel = "[0|1]", description = "Enable or disable subtle surface bumps.")
+		String bumps;
+
+		@Option(names = { "-studs0", "-ns" }, description = "Disable studs.")
+		boolean disableStuds;
+
+		@Option(names = "-studs1", description = "Enable studs.")
+		boolean enableStuds;
+
+		@Option(names = "-c", paramLabel = "<color>", description = "Default color for color 16.")
+		String defaultPartColor;
+
+		@Option(names = { "-p", "-nop" }, description = "Disable POV primitive substitution.")
+		boolean disablePrimitiveSubstitution;
+
+		@Option(names = "-enp", description = "Exclude non-POV blocks (0 L3P IFNOTPOV).")
+		boolean excludeNonPov;
+
+		// Animation, Includes & MegaPOV
+		@Option(names = "-sc", description = "Enable StepClock animation in model and submodels.")
+		boolean stepClockAll;
+
+		@Option(names = "-scm", description = "Enable StepClock animation in main model only.")
+		boolean stepClockModelOnly;
+
+		@Option(names = "-ib", paramLabel = "<file>", description = "Include file at beginning.")
+		String includeBeginningFile;
+
+		@Option(names = "-ie", paramLabel = "<file>", description = "Include file at end.")
+		String includeEndFile;
+
+		@Option(names = "-mp", paramLabel = "<ver>", description = "Emit MegaPOV version header.")
+		String megaPovVersion;
+
+		// Diagnostics & Utility Modes
+		@Option(names = "-check", description = "Check model without generating .pov.")
+		boolean checkOnly;
+
+		@Option(names = "-w", arity = "0..1", fallbackValue = "", paramLabel = "[level]", description = "Warning level (default 1).")
+		String warningLevel;
+
+		@Option(names = "-cpa", paramLabel = "<deg>", description = "Coplanar quad warning angle threshold in degrees.")
+		Double coplanarAngle;
+
+		@Option(names = "-pp", description = "Print supported primitives (or check P/ with -check).")
+		boolean printPrimitives;
+
+		@Option(names = "-pc", description = "Print color table.")
+		boolean printColors;
+
+		@Option(names = "-stdout", description = "Redirect informational/error messages to stdout.")
+		boolean stdoutRedirect;
+
+		@Option(names = "-pov", description = "Legacy POV-Ray GUI launch switch (informational in L4P).")
+		boolean launchPovRequested;
+
+		@Option(names = "-upd", description = "Legacy update check switch (informational in L4P).")
+		boolean updateCheckRequested;
+
+		// Phase 2 Reserved Switches
+		@Option(names = "-lgeo", description = "Phase 2: Enable LGEO part library.")
+		boolean lgeoRequested;
+
+		@Option(names = "-ar", description = "Phase 2: Enable Anton Raves part library.")
+		boolean antonRavesRequested;
+
+		@Option(names = "-nolgc", description = "Phase 2: Disable LGEO colors.")
+		boolean noLgeoColors;
+
+		@Option(names = "-nolgcf", description = "Phase 2: Disable LGEO colors and finishes.")
+		boolean noLgeoColorsAndFinishes;
+
+		@Option(names = "-lgd", paramLabel = "<dir>", description = "Phase 2: LGEO library directory.")
+		File lgeoDir;
+
+		@Parameters(arity = "0..2", paramLabel = "FILE", description = "Input LDraw file and optional output .pov file.")
+		List<String> positionalFiles;
+	}
+
 	private L4PCliParser() {
+	}
+
+	private static CommandLine createCommandLine(L4PCliSpec spec) {
+		CommandLine cmd = new CommandLine(spec);
+		cmd.setOptionsCaseInsensitive(true);
+		cmd.setPosixClusteredShortOptionsAllowed(false);
+		cmd.registerConverter(ThreeDPoint.class, new ThreeDPointConverter());
+		return cmd;
+	}
+
+	public static boolean isHelpRequested(String[] args) {
+		if (args == null || args.length == 0) {
+			return true;
+		}
+		for (String arg : args) {
+			if ("-h".equalsIgnoreCase(arg) || "--help".equalsIgnoreCase(arg) || "-?".equals(arg)
+					|| "/?".equals(arg)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	public static void printUsage(PrintWriter out) {
+		CommandLine cmd = createCommandLine(new L4PCliSpec());
+		cmd.usage(out);
 	}
 
 	public static L4PConfig parse(String[] args) {
@@ -29,28 +262,6 @@ public final class L4PCliParser {
 		return config;
 	}
 
-	public static void applyOptions(L4PConfig config, List<String> args, boolean acceptPositionalFiles) {
-		for (String rawArg : args) {
-			if (rawArg == null || rawArg.isBlank()) {
-				continue;
-			}
-			String arg = rawArg.trim();
-			if (!arg.startsWith("-") || arg.length() == 1) {
-				if (acceptPositionalFiles) {
-					if (config.getInputPath() == null) {
-						config.setInputPath(arg);
-					} else if (config.getOutputPath() == null) {
-						config.setOutputPath(arg);
-					} else {
-						throw new IllegalArgumentException("Unexpected positional argument: " + arg);
-					}
-				}
-				continue;
-			}
-			parseSwitch(config, arg);
-		}
-	}
-
 	public static void applyOptionString(L4PConfig config, String optionFragment) {
 		if (optionFragment == null || optionFragment.isBlank()) {
 			return;
@@ -59,53 +270,114 @@ public final class L4PCliParser {
 		applyOptions(config, Arrays.asList(tokens), false);
 	}
 
-	private static void parseSwitch(L4PConfig config, String arg) {
-		String body = arg.substring(1);
-		String lower = body.toLowerCase(Locale.ROOT);
+	public static void applyOptions(L4PConfig config, List<String> args, boolean acceptPositionalFiles) {
+		L4PCliSpec spec = new L4PCliSpec();
+		CommandLine cmd = createCommandLine(spec);
+		String[] normalized = normalizeAttachedL3PArgs(cmd, args);
 
-		// Multi-character specific switches (longest prefixes first)
-		if (lower.equals("stdout")) {
-			config.setStdoutRedirect(true);
-		} else if (lower.equals("check")) {
-			config.setCheckOnly(true);
-		} else if (lower.equals("studs0")) {
-			config.setStudsEnabled(false);
-		} else if (lower.equals("studs1")) {
-			config.setStudsEnabled(true);
-		} else if (lower.equals("lgeo")) {
-			config.setLgeoRequested(true);
-		} else if (lower.equals("ar")) {
-			config.setAntonRavesRequested(true);
-		} else if (lower.equals("nolgcf")) {
-			config.setNoLgeoColors(true);
-			config.setNoLgeoFinishes(true);
-		} else if (lower.equals("nolgc")) {
-			config.setNoLgeoColors(true);
-		} else if (lower.startsWith("lgd")) {
-			String dir = stripOptionalEquals(body.substring(3));
-			if (!dir.isEmpty()) {
-				config.setLgeoDir(new File(dir));
+		ParseResult parseResult;
+		try {
+			parseResult = cmd.parseArgs(normalized);
+		} catch (CommandLine.ParameterException e) {
+			throw new IllegalArgumentException(e.getMessage(), e);
+		}
+
+		applyParsedSpec(config, spec, parseResult, acceptPositionalFiles);
+	}
+
+	/**
+	 * Introspects Picocli's registered {@link OptionSpec} names to normalize
+	 * L3P's legacy separator-less attached switches (e.g., {@code -cg30,-45,0}
+	 * -> {@code -cg=30,-45,0}, {@code -fg} -> {@code -f=g}, standalone
+	 * optional-value {@code -b} -> {@code -b=}) before Picocli parses them.
+	 */
+	private static String[] normalizeAttachedL3PArgs(CommandLine cmd, List<String> rawArgs) {
+		Map<String, OptionSpec> exactOptions = new HashMap<>();
+		List<String> valueOptionNames = new ArrayList<>();
+
+		for (OptionSpec opt : cmd.getCommandSpec().options()) {
+			for (String name : opt.names()) {
+				String lower = name.toLowerCase(Locale.ROOT);
+				exactOptions.put(lower, opt);
+				if (opt.arity().max() > 0) {
+					valueOptionNames.add(lower);
+				}
 			}
-		} else if (lower.startsWith("ldd")) {
-			String dir = stripOptionalEquals(body.substring(3));
-			if (!dir.isEmpty()) {
-				config.setLdrawDir(new File(dir));
+		}
+		// Match longest option prefix first (e.g., -car before -ca before -c)
+		valueOptionNames.sort(Comparator.comparingInt(String::length).reversed());
+
+		List<String> out = new ArrayList<>();
+		for (String rawArg : rawArgs) {
+			if (rawArg == null || rawArg.isBlank()) {
+				continue;
 			}
-		} else if (lower.equals("noldc")) {
+			String arg = rawArg.trim();
+			if (!arg.startsWith("-") || arg.length() == 1 || arg.contains("=")) {
+				out.add(arg);
+				continue;
+			}
+
+			String lower = arg.toLowerCase(Locale.ROOT);
+			OptionSpec exact = exactOptions.get(lower);
+			if (exact != null) {
+				// Standalone optional-value switch (e.g., -b, -f, -co, -bu, -ic,
+				// -il, -ldc, -w, -cpct):
+				// bind empty value so Picocli does not greedily consume a following
+				// positional file.
+				if (exact.arity().min() == 0 && exact.arity().max() == 1) {
+					out.add(arg + "=");
+				} else {
+					out.add(arg);
+				}
+				continue;
+			}
+
+			String matchedPrefix = null;
+			for (String prefix : valueOptionNames) {
+				if (lower.startsWith(prefix) && arg.length() > prefix.length()) {
+					matchedPrefix = prefix;
+					break;
+				}
+			}
+
+			if (matchedPrefix != null) {
+				String value = arg.substring(matchedPrefix.length());
+				out.add(matchedPrefix + "=" + value);
+			} else {
+				out.add(arg);
+			}
+		}
+		return out.toArray(new String[0]);
+	}
+
+	private static void applyParsedSpec(L4PConfig config, L4PCliSpec spec, ParseResult parseResult,
+			boolean acceptPositionalFiles) {
+		if (acceptPositionalFiles && spec.positionalFiles != null) {
+			for (String pos : spec.positionalFiles) {
+				if (config.getInputPath() == null) {
+					config.setInputPath(pos);
+				} else if (config.getOutputPath() == null) {
+					config.setOutputPath(pos);
+				} else {
+					throw new IllegalArgumentException("Unexpected positional argument: " + pos);
+				}
+			}
+		}
+
+		// Output & Environment
+		if (spec.overwrite) {
+			config.setOverwrite(true);
+		}
+		if (spec.ldrawDir != null) {
+			config.setLdrawDir(spec.ldrawDir);
+		}
+		if (spec.disableLdConfig) {
 			config.setDisableLdConfig(true);
 			config.setLdConfigPath(null);
-		} else if (lower.equals("nop")) {
-			config.setPrimitiveSubstitution(false);
-		} else if (lower.equals("ns")) {
-			config.setStudsEnabled(false);
-		} else if (lower.equals("nc")) {
-			config.setCameraMode(L4PConfig.CameraMode.SUPPRESS);
-			config.setCameraIncludeFile(null);
-		} else if (lower.equals("nl")) {
-			config.setLightsSuppressed(true);
-			config.setLightsIncludeFile(null);
-		} else if (lower.startsWith("ldc")) {
-			String path = stripOptionalEquals(body.substring(3));
+		}
+		if (parseResult.hasMatchedOption("-ldc")) {
+			String path = spec.ldConfigPath == null ? "" : spec.ldConfigPath.trim();
 			if (path.isEmpty()) {
 				config.setDisableLdConfig(true);
 				config.setLdConfigPath(null);
@@ -113,77 +385,57 @@ public final class L4PCliParser {
 				config.setDisableLdConfig(false);
 				config.setLdConfigPath(path);
 			}
-		} else if (lower.equals("enp")) {
-			config.setExcludeNonPov(true);
-		} else if (lower.equals("scm")) {
-			config.setStepClockMode(L4PConfig.StepClockMode.MODEL_ONLY);
-		} else if (lower.equals("sc")) {
-			config.setStepClockMode(L4PConfig.StepClockMode.ALL);
-		} else if (lower.equals("pp")) {
-			config.setPrintPrimitives(true);
-		} else if (lower.equals("pc")) {
-			config.setPrintColors(true);
-		} else if (lower.equals("pov")) {
-			config.setLaunchPovRequested(true);
-		} else if (lower.equals("upd")) {
-			config.setUpdateCheckRequested(true);
-		} else if (lower.startsWith("csky")) {
-			config.setCameraSky(parseThreeDPoint(stripOptionalEquals(body.substring(4)), arg));
-		} else if (lower.startsWith("cpct")) {
-			String val = stripOptionalEquals(body.substring(4));
-			config.setCameraPercentBack(val.isEmpty() ? 0.0 : Double.parseDouble(val));
-		} else if (lower.startsWith("car")) {
-			config.setCameraAspectRatio(Double.parseDouble(stripOptionalEquals(body.substring(3))));
-		} else if (lower.startsWith("cra")) {
-			config.setCameraRollAngle(Double.parseDouble(stripOptionalEquals(body.substring(3))));
-		} else if (lower.startsWith("cla")) {
-			config.setCameraLookAt(parseThreeDPoint(stripOptionalEquals(body.substring(3)), arg));
-		} else if (lower.startsWith("csa")) {
-			config.setStereoAngle(Double.parseDouble(stripOptionalEquals(body.substring(3))));
-		} else if (lower.equals("csl")) {
-			config.setStereoMode(L4PConfig.StereoMode.LEFT);
-		} else if (lower.equals("csr")) {
-			config.setStereoMode(L4PConfig.StereoMode.RIGHT);
-		} else if (lower.startsWith("cpa")) {
-			config.setCoplanarAngle(Double.valueOf(Double.parseDouble(stripOptionalEquals(body.substring(3)))));
-		} else if (lower.startsWith("cg")) {
-			parseCameraGlobe(config, stripOptionalEquals(body.substring(2)), arg);
-		} else if (lower.startsWith("cc")) {
+		}
+
+		// Camera
+		if (spec.cameraGlobe != null) {
+			parseCameraGlobe(config, spec.cameraGlobe);
+		}
+		if (spec.cameraLocation != null) {
 			config.setCameraMode(L4PConfig.CameraMode.CARTESIAN);
-			config.setCameraLocation(parseThreeDPoint(stripOptionalEquals(body.substring(2)), arg));
-		} else if (lower.startsWith("ca")) {
-			config.setCameraAngle(Double.parseDouble(stripOptionalEquals(body.substring(2))));
-		} else if (lower.startsWith("co")) {
+			config.setCameraLocation(spec.cameraLocation);
+		}
+		if (spec.cameraLookAt != null) {
+			config.setCameraLookAt(spec.cameraLookAt);
+		}
+		if (spec.cameraAngle != null) {
+			config.setCameraAngle(spec.cameraAngle.doubleValue());
+		}
+		if (spec.cameraAspectRatio != null) {
+			config.setCameraAspectRatio(spec.cameraAspectRatio.doubleValue());
+		}
+		if (spec.cameraRollAngle != null) {
+			config.setCameraRollAngle(spec.cameraRollAngle.doubleValue());
+		}
+		if (spec.cameraSky != null) {
+			config.setCameraSky(spec.cameraSky);
+		}
+		if (parseResult.hasMatchedOption("-cpct")) {
+			String val = spec.cameraPercentBack == null ? "" : spec.cameraPercentBack.trim();
+			config.setCameraPercentBack(val.isEmpty() ? 0.0 : parseDouble(val, "-cpct"));
+		}
+		if (parseResult.hasMatchedOption("-co")) {
 			config.setOrthographic(true);
-			String val = stripOptionalEquals(body.substring(2));
+			String val = spec.orthographic == null ? "" : spec.orthographic.trim();
 			if (!val.isEmpty()) {
-				config.setOrthoScale(Double.valueOf(Double.parseDouble(val)));
+				config.setOrthoScale(Double.valueOf(parseDouble(val, "-co")));
 			}
-		} else if (lower.startsWith("lsl")) {
-			config.setShadowlessLights(true);
-		} else if (lower.startsWith("lg")) {
-			parseLightGlobe(config, stripOptionalEquals(body.substring(2)), arg);
-		} else if (lower.startsWith("lc")) {
-			parseLightCartesian(config, stripOptionalEquals(body.substring(2)), arg);
-		} else if (lower.equals("ld")) {
-			config.setIncludeDefaultLights(true);
-		} else if (lower.startsWith("sw")) {
-			config.setSeamWidth(Double.parseDouble(stripOptionalEquals(body.substring(2))));
-		} else if (lower.startsWith("bu")) {
-			String val = stripOptionalEquals(body.substring(2));
-			if (val.isEmpty() || "1".equals(val)) {
-				config.setBumpsEnabled(true);
-			} else if ("0".equals(val)) {
-				config.setBumpsEnabled(false);
-			} else {
-				throw new IllegalArgumentException("Invalid bumps option: " + arg);
-			}
-		} else if (lower.startsWith("ib")) {
-			config.setIncludeBeginningFile(stripOptionalEquals(body.substring(2)));
-		} else if (lower.startsWith("ie")) {
-			config.setIncludeEndFile(stripOptionalEquals(body.substring(2)));
-		} else if (lower.startsWith("ic")) {
-			String file = stripOptionalEquals(body.substring(2));
+		}
+		if (spec.stereoAngle != null) {
+			config.setStereoAngle(spec.stereoAngle.doubleValue());
+		}
+		if (spec.stereoLeft) {
+			config.setStereoMode(L4PConfig.StereoMode.LEFT);
+		}
+		if (spec.stereoRight) {
+			config.setStereoMode(L4PConfig.StereoMode.RIGHT);
+		}
+		if (spec.suppressCamera) {
+			config.setCameraMode(L4PConfig.CameraMode.SUPPRESS);
+			config.setCameraIncludeFile(null);
+		}
+		if (parseResult.hasMatchedOption("-ic")) {
+			String file = spec.cameraInclude == null ? "" : spec.cameraInclude.trim();
 			if (file.isEmpty()) {
 				config.setCameraMode(L4PConfig.CameraMode.SUPPRESS);
 				config.setCameraIncludeFile(null);
@@ -191,8 +443,31 @@ public final class L4PCliParser {
 				config.setCameraMode(L4PConfig.CameraMode.INCLUDE);
 				config.setCameraIncludeFile(file);
 			}
-		} else if (lower.startsWith("il")) {
-			String file = stripOptionalEquals(body.substring(2));
+		}
+
+		// Lights
+		if (spec.globeLights != null) {
+			for (String lg : spec.globeLights) {
+				parseLightGlobe(config, lg);
+			}
+		}
+		if (spec.cartesianLights != null) {
+			for (String lc : spec.cartesianLights) {
+				parseLightCartesian(config, lc);
+			}
+		}
+		if (spec.includeDefaultLights) {
+			config.setIncludeDefaultLights(true);
+		}
+		if (spec.shadowlessLights) {
+			config.setShadowlessLights(true);
+		}
+		if (spec.suppressLights) {
+			config.setLightsSuppressed(true);
+			config.setLightsIncludeFile(null);
+		}
+		if (parseResult.hasMatchedOption("-il")) {
+			String file = spec.lightsInclude == null ? "" : spec.lightsInclude.trim();
 			if (file.isEmpty()) {
 				config.setLightsSuppressed(true);
 				config.setLightsIncludeFile(null);
@@ -200,44 +475,128 @@ public final class L4PCliParser {
 				config.setLightsSuppressed(false);
 				config.setLightsIncludeFile(file);
 			}
-		} else if (lower.startsWith("mp")) {
-			config.setMegaPovVersion(stripOptionalEquals(body.substring(2)));
-		} else if (lower.startsWith("q")) {
-			int q = Integer.parseInt(stripOptionalEquals(body.substring(1)));
+		}
+
+		// Background & Floor
+		if (parseResult.hasMatchedOption("-b")) {
+			config.setBackgroundEnabled(true);
+			String col = spec.backgroundColor == null ? "" : spec.backgroundColor.trim();
+			config.setBackgroundColorSpec(col.isEmpty() ? "0.3,0.8,1" : col);
+		}
+		if (parseResult.hasMatchedOption("-f")) {
+			parseFloorOption(config, spec.floorOption == null ? "" : spec.floorOption.trim());
+		}
+
+		// Geometry, Quality & Materials
+		if (spec.seamWidth != null) {
+			config.setSeamWidth(spec.seamWidth.doubleValue());
+		}
+		if (spec.quality != null) {
+			int q = spec.quality.intValue();
 			if (q < 0 || q > 4) {
-				throw new IllegalArgumentException("Quality level must be 0..4: " + arg);
+				throw new IllegalArgumentException("Quality level must be 0..4: -q" + q);
 			}
 			config.setQuality(q);
-		} else if (lower.startsWith("b")) {
-			config.setBackgroundEnabled(true);
-			String col = stripOptionalEquals(body.substring(1));
-			config.setBackgroundColorSpec(col.isEmpty() ? "0.3,0.8,1" : col);
-		} else if (lower.startsWith("f")) {
-			parseFloorOption(config, stripOptionalEquals(body.substring(1)));
-		} else if (lower.startsWith("c")) {
-			config.setDefaultPartColorSpec(stripOptionalEquals(body.substring(1)));
-		} else if (lower.equals("p")) {
+		}
+		if (parseResult.hasMatchedOption("-bu")) {
+			String val = spec.bumps == null ? "" : spec.bumps.trim();
+			if (val.isEmpty() || "1".equals(val)) {
+				config.setBumpsEnabled(true);
+			} else if ("0".equals(val)) {
+				config.setBumpsEnabled(false);
+			} else {
+				throw new IllegalArgumentException("Invalid bumps option: -bu" + val);
+			}
+		}
+		if (spec.disableStuds) {
+			config.setStudsEnabled(false);
+		}
+		if (spec.enableStuds) {
+			config.setStudsEnabled(true);
+		}
+		if (spec.defaultPartColor != null) {
+			config.setDefaultPartColorSpec(spec.defaultPartColor.trim());
+		}
+		if (spec.disablePrimitiveSubstitution) {
 			config.setPrimitiveSubstitution(false);
-		} else if (lower.equals("o")) {
-			config.setOverwrite(true);
-		} else if (lower.startsWith("w")) {
-			String val = stripOptionalEquals(body.substring(1));
-			config.setWarningLevel(val.isEmpty() ? 1 : Integer.parseInt(val));
-		} else {
-			throw new IllegalArgumentException("Unknown L4P/L3P option: " + arg);
+		}
+		if (spec.excludeNonPov) {
+			config.setExcludeNonPov(true);
+		}
+
+		// Animation, Includes & MegaPOV
+		if (spec.stepClockAll) {
+			config.setStepClockMode(L4PConfig.StepClockMode.ALL);
+		}
+		if (spec.stepClockModelOnly) {
+			config.setStepClockMode(L4PConfig.StepClockMode.MODEL_ONLY);
+		}
+		if (spec.includeBeginningFile != null) {
+			config.setIncludeBeginningFile(spec.includeBeginningFile.trim());
+		}
+		if (spec.includeEndFile != null) {
+			config.setIncludeEndFile(spec.includeEndFile.trim());
+		}
+		if (spec.megaPovVersion != null) {
+			config.setMegaPovVersion(spec.megaPovVersion.trim());
+		}
+
+		// Diagnostics & Utility
+		if (spec.checkOnly) {
+			config.setCheckOnly(true);
+		}
+		if (parseResult.hasMatchedOption("-w")) {
+			String val = spec.warningLevel == null ? "" : spec.warningLevel.trim();
+			config.setWarningLevel(val.isEmpty() ? 1 : parseInt(val, "-w"));
+		}
+		if (spec.coplanarAngle != null) {
+			config.setCoplanarAngle(spec.coplanarAngle);
+		}
+		if (spec.printPrimitives) {
+			config.setPrintPrimitives(true);
+		}
+		if (spec.printColors) {
+			config.setPrintColors(true);
+		}
+		if (spec.stdoutRedirect) {
+			config.setStdoutRedirect(true);
+		}
+		if (spec.launchPovRequested) {
+			config.setLaunchPovRequested(true);
+		}
+		if (spec.updateCheckRequested) {
+			config.setUpdateCheckRequested(true);
+		}
+
+		// Phase 2 Reserved Switches
+		if (spec.lgeoRequested) {
+			config.setLgeoRequested(true);
+		}
+		if (spec.antonRavesRequested) {
+			config.setAntonRavesRequested(true);
+		}
+		if (spec.noLgeoColors) {
+			config.setNoLgeoColors(true);
+		}
+		if (spec.noLgeoColorsAndFinishes) {
+			config.setNoLgeoColors(true);
+			config.setNoLgeoFinishes(true);
+		}
+		if (spec.lgeoDir != null) {
+			config.setLgeoDir(spec.lgeoDir);
 		}
 	}
 
-	private static void parseCameraGlobe(L4PConfig config, String spec, String rawArg) {
+	private static void parseCameraGlobe(L4PConfig config, String spec) {
 		String[] parts = spec.split(",");
 		if (parts.length < 2 || parts.length > 3) {
-			throw new IllegalArgumentException("Invalid camera globe option: " + rawArg);
+			throw new IllegalArgumentException("Invalid camera globe option: -cg" + spec);
 		}
 		config.setCameraMode(L4PConfig.CameraMode.GLOBE);
-		config.setCameraLatitude(Double.parseDouble(parts[0].trim()));
-		config.setCameraLongitude(Double.parseDouble(parts[1].trim()));
+		config.setCameraLatitude(parseDouble(parts[0].trim(), "-cg"));
+		config.setCameraLongitude(parseDouble(parts[1].trim(), "-cg"));
 		if (parts.length == 3) {
-			double r = Double.parseDouble(parts[2].trim());
+			double r = parseDouble(parts[2].trim(), "-cg");
 			if (r < 0.0) {
 				config.setCameraRadius(0.0);
 				config.setCameraPercentBack(-r);
@@ -249,26 +608,26 @@ public final class L4PCliParser {
 		}
 	}
 
-	private static void parseLightGlobe(L4PConfig config, String spec, String rawArg) {
+	private static void parseLightGlobe(L4PConfig config, String spec) {
 		String[] parts = spec.split(",", 4);
 		if (parts.length < 2) {
-			throw new IllegalArgumentException("Invalid light globe option: " + rawArg);
+			throw new IllegalArgumentException("Invalid light globe option: -lg" + spec);
 		}
-		double lat = Double.parseDouble(parts[0].trim());
-		double lon = Double.parseDouble(parts[1].trim());
-		double rad = parts.length >= 3 && !parts[2].trim().isEmpty() ? Double.parseDouble(parts[2].trim()) : 0.0;
+		double lat = parseDouble(parts[0].trim(), "-lg");
+		double lon = parseDouble(parts[1].trim(), "-lg");
+		double rad = parts.length >= 3 && !parts[2].trim().isEmpty() ? parseDouble(parts[2].trim(), "-lg") : 0.0;
 		String colorSpec = parts.length == 4 ? parts[3].trim() : null;
 		config.addLight(LightSpec.globe(lat, lon, rad, colorSpec));
 	}
 
-	private static void parseLightCartesian(L4PConfig config, String spec, String rawArg) {
+	private static void parseLightCartesian(L4PConfig config, String spec) {
 		String[] parts = spec.split(",", 4);
 		if (parts.length < 3) {
-			throw new IllegalArgumentException("Invalid light coordinate option: " + rawArg);
+			throw new IllegalArgumentException("Invalid light coordinate option: -lc" + spec);
 		}
-		double x = Double.parseDouble(parts[0].trim());
-		double y = Double.parseDouble(parts[1].trim());
-		double z = Double.parseDouble(parts[2].trim());
+		double x = parseDouble(parts[0].trim(), "-lc");
+		double y = parseDouble(parts[1].trim(), "-lc");
+		double z = parseDouble(parts[2].trim(), "-lc");
 		String colorSpec = parts.length == 4 ? parts[3].trim() : null;
 		config.addLight(LightSpec.cartesian(x, y, z, colorSpec));
 	}
@@ -289,20 +648,20 @@ public final class L4PCliParser {
 		}
 	}
 
-	private static ThreeDPoint parseThreeDPoint(String spec, String rawArg) {
-		String[] parts = spec.split(",");
-		if (parts.length != 3) {
-			throw new IllegalArgumentException("Expected x,y,z coordinates in option: " + rawArg);
+	private static double parseDouble(String val, String optName) {
+		try {
+			return Double.parseDouble(val);
+		} catch (NumberFormatException e) {
+			throw new IllegalArgumentException("Invalid numeric value for " + optName + ": " + val, e);
 		}
-		return new ThreeDPoint(Double.parseDouble(parts[0].trim()), Double.parseDouble(parts[1].trim()),
-				Double.parseDouble(parts[2].trim()));
 	}
 
-	private static String stripOptionalEquals(String s) {
-		if (s.startsWith("=")) {
-			return s.substring(1).trim();
+	private static int parseInt(String val, String optName) {
+		try {
+			return Integer.parseInt(val);
+		} catch (NumberFormatException e) {
+			throw new IllegalArgumentException("Invalid integer value for " + optName + ": " + val, e);
 		}
-		return s.trim();
 	}
 
 }

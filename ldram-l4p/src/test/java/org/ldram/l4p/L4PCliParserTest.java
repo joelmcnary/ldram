@@ -127,4 +127,21 @@ public class L4PCliParserTest {
 				() -> L4PCliParser.parse(new String[] { "a.ldr", "-unknownflag" }));
 	}
 
+	@Test
+	public void testPicocliSpaceSeparatedEqualsAndCaseInsensitiveSyntax() {
+		L4PConfig cfg = L4PCliParser.parse(new String[] { "-CG", "30,-45,0", "-q", "3", "-sw=0.25", "-b", "-f",
+					"-LGEO", "scene.mpd", "scene.pov" });
+
+		Assertions.assertEquals("scene.mpd", cfg.getInputPath());
+		Assertions.assertEquals("scene.pov", cfg.getOutputPath());
+		Assertions.assertEquals(30.0, cfg.getCameraLatitude(), 1e-6);
+		Assertions.assertEquals(-45.0, cfg.getCameraLongitude(), 1e-6);
+		Assertions.assertEquals(3, cfg.getQuality());
+		Assertions.assertEquals(0.25, cfg.getSeamWidth(), 1e-6);
+		Assertions.assertTrue(cfg.isBackgroundEnabled());
+		Assertions.assertEquals("0.3,0.8,1", cfg.getBackgroundColorSpec());
+		Assertions.assertEquals(L4PConfig.FloorType.GREY, cfg.getFloorType());
+		Assertions.assertTrue(cfg.isLgeoRequested());
+	}
+
 }

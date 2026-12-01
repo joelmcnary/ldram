@@ -4,6 +4,10 @@
  */
 package org.ldram.desktop;
 
+import java.io.OutputStreamWriter;
+import java.io.PrintWriter;
+import java.nio.charset.StandardCharsets;
+
 import org.ldram.desktop.ui.LDRAMRequestor;
 
 import lombok.extern.slf4j.Slf4j;
@@ -22,6 +26,12 @@ public class LDRAM {
 		try {
 			LDRAMCommandLineIntepreter interpreter = new LDRAMCommandLineIntepreter();
 			LDRAMParameters params = interpreter.buildDataFromCommandLine(args);
+			if (interpreter.isHelpRequested()) {
+				PrintWriter pw = new PrintWriter(new OutputStreamWriter(System.out, StandardCharsets.UTF_8), true);
+				LDRAMCommandLineIntepreter.printUsage(pw);
+				pw.flush();
+				return;
+			}
 			if (interpreter.isUserInterfaceGraphical()) {
 				LDRAMRequestor.runRequestor(this.getProcessor(params), params);
 			} else {

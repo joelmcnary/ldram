@@ -28,9 +28,11 @@ public class UnifiedProcessorTest {
 		TestUnifiedProcessor processor = new TestUnifiedProcessor();
 		processor.run(data);
 
-		// Then 10 frames were rendered
+		// Then 10 frames were rendered using L4P-POV by default
 		TestRenderHandler handler = (TestRenderHandler) processor.getRenderJobHandler();
 		Assertions.assertEquals(10, handler.getJobInstructionsList().size());
+		Assertions.assertEquals(org.ldram.rendering.RenderingService.L4P_POV_RENDER,
+				handler.getJobInstructionsList().get(0).getRenderingType());
 
 		// And 1 movie was finalized
 		TestFinalizerHandler finalizer = (TestFinalizerHandler) processor.getFinalizer();

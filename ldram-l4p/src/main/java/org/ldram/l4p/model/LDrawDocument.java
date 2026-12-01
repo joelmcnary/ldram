@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.ldram.common.ldraw.file.LDrawFile;
+import org.ldram.l4p.lgeo.LgeoElementEntry;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -29,6 +30,7 @@ public class LDrawDocument {
 	private String povIdentifier;
 	private boolean substitutedPrimitive;
 	private String primitivePovCode;
+	private LgeoElementEntry lgeoElement;
 	private boolean linesOnly;
 	private BoundingBox localBoundingBox = new BoundingBox();
 	private final List<String> dependencyKeys = new ArrayList<>();

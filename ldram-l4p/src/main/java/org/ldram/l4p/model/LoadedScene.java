@@ -16,6 +16,7 @@ import java.util.Set;
 import org.ldram.common.ldraw.util.LDrawParseIssue;
 import org.ldram.l4p.color.ColorRegistry;
 import org.ldram.l4p.config.SearchPathResolver;
+import org.ldram.l4p.lgeo.LgeoCatalog;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -30,8 +31,11 @@ public class LoadedScene {
 	private final Map<String, LDrawDocument> documentsByKey;
 	private final Map<String, String> referenceResolutionMap;
 	private final Set<Integer> usedColorCodes;
+	private final Map<Integer, Set<Integer>> usedColorAlphas;
+	private final Map<String, Set<Integer>> submodelAlphaVariants;
 	private final List<LDrawParseIssue> diagnostics;
 	private final ColorRegistry colorRegistry;
+	private final LgeoCatalog lgeoCatalog;
 	private final SearchPathResolver searchPathResolver;
 	private final List<BoundingBox> cameraCalcBoxes;
 	private final BoundingBox modelBoundingBox;
@@ -39,6 +43,7 @@ public class LoadedScene {
 	private final int primitivesDatCount;
 	private final int totalDatCount;
 	private final int povEquivCount;
+	private final int lgeoPartCount;
 	private final int placedPartCount;
 	private final int placedStudCount;
 	private final int stepCount;
@@ -46,18 +51,23 @@ public class LoadedScene {
 
 	public LoadedScene(File inputFile, LDrawDocument rootDocument, List<LDrawDocument> orderedDocuments,
 			Map<String, LDrawDocument> documentsByKey, Map<String, String> referenceResolutionMap,
-			Set<Integer> usedColorCodes, List<LDrawParseIssue> diagnostics, ColorRegistry colorRegistry,
-			SearchPathResolver searchPathResolver, List<BoundingBox> cameraCalcBoxes, BoundingBox modelBoundingBox,
-			int partsDatCount, int primitivesDatCount, int totalDatCount, int povEquivCount, int placedPartCount,
-			int placedStudCount, int stepCount, boolean hasEmbeddedLights) {
+			Set<Integer> usedColorCodes, Map<Integer, Set<Integer>> usedColorAlphas,
+			Map<String, Set<Integer>> submodelAlphaVariants, List<LDrawParseIssue> diagnostics,
+			ColorRegistry colorRegistry, LgeoCatalog lgeoCatalog, SearchPathResolver searchPathResolver,
+			List<BoundingBox> cameraCalcBoxes, BoundingBox modelBoundingBox, int partsDatCount, int primitivesDatCount,
+			int totalDatCount, int povEquivCount, int lgeoPartCount, int placedPartCount, int placedStudCount,
+			int stepCount, boolean hasEmbeddedLights) {
 		this.inputFile = inputFile;
 		this.rootDocument = rootDocument;
 		this.orderedDocuments = Collections.unmodifiableList(new ArrayList<>(orderedDocuments));
 		this.documentsByKey = Collections.unmodifiableMap(new LinkedHashMap<>(documentsByKey));
 		this.referenceResolutionMap = Collections.unmodifiableMap(new LinkedHashMap<>(referenceResolutionMap));
 		this.usedColorCodes = Collections.unmodifiableSet(new LinkedHashSet<>(usedColorCodes));
+		this.usedColorAlphas = deepCopyMapOfSets(usedColorAlphas);
+		this.submodelAlphaVariants = deepCopyStringMapOfSets(submodelAlphaVariants);
 		this.diagnostics = Collections.unmodifiableList(new ArrayList<>(diagnostics));
 		this.colorRegistry = colorRegistry;
+		this.lgeoCatalog = lgeoCatalog == null ? LgeoCatalog.empty() : lgeoCatalog;
 		this.searchPathResolver = searchPathResolver;
 		this.cameraCalcBoxes = Collections.unmodifiableList(new ArrayList<>(cameraCalcBoxes));
 		this.modelBoundingBox = modelBoundingBox;
@@ -65,10 +75,33 @@ public class LoadedScene {
 		this.primitivesDatCount = primitivesDatCount;
 		this.totalDatCount = totalDatCount;
 		this.povEquivCount = povEquivCount;
+		this.lgeoPartCount = lgeoPartCount;
 		this.placedPartCount = placedPartCount;
 		this.placedStudCount = placedStudCount;
 		this.stepCount = stepCount;
 		this.hasEmbeddedLights = hasEmbeddedLights;
+	}
+
+	private static Map<Integer, Set<Integer>> deepCopyMapOfSets(Map<Integer, Set<Integer>> src) {
+		if (src == null || src.isEmpty()) {
+			return Collections.emptyMap();
+		}
+		Map<Integer, Set<Integer>> copy = new LinkedHashMap<>();
+		for (Map.Entry<Integer, Set<Integer>> e : src.entrySet()) {
+			copy.put(e.getKey(), Collections.unmodifiableSet(new LinkedHashSet<>(e.getValue())));
+		}
+		return Collections.unmodifiableMap(copy);
+	}
+
+	private static Map<String, Set<Integer>> deepCopyStringMapOfSets(Map<String, Set<Integer>> src) {
+		if (src == null || src.isEmpty()) {
+			return Collections.emptyMap();
+		}
+		Map<String, Set<Integer>> copy = new LinkedHashMap<>();
+		for (Map.Entry<String, Set<Integer>> e : src.entrySet()) {
+			copy.put(e.getKey(), Collections.unmodifiableSet(new LinkedHashSet<>(e.getValue())));
+		}
+		return Collections.unmodifiableMap(copy);
 	}
 
 	public LDrawDocument resolveChildDocument(String parentKey, String rawSubFileName) {

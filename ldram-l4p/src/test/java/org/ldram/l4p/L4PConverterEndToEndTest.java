@@ -214,7 +214,7 @@ public class L4PConverterEndToEndTest {
 																				// non-coplanar quad
 		Assertions.assertNotNull(result.getTextOutput());
 		Assertions.assertTrue(result.getTextOutput().contains("missing_part.dat"));
-		Assertions.assertTrue(result.getTextOutput().contains("Phase 2"));
+		Assertions.assertTrue(result.getTextOutput().contains("lg_elements.lst"));
 	}
 
 	@Test

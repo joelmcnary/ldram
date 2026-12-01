@@ -15,6 +15,7 @@ import org.ldram.common.ldraw.util.LDrawFileReader;
 import org.ldram.common.ldraw.util.LDrawParseIssue;
 import org.ldram.common.ldraw.util.LDrawParseResult;
 import org.ldram.l4p.color.ColorRegistry;
+import org.ldram.l4p.lgeo.LgeoCatalog;
 
 import lombok.Getter;
 
@@ -49,6 +50,7 @@ public class LDrawLibraryCache {
 
 	private final Map<String, CachedLDrawFile> fileCache = new ConcurrentHashMap<>();
 	private final Map<String, CachedColorRegistry> colorCache = new ConcurrentHashMap<>();
+	private final Map<String, LgeoCatalog> lgeoCache = new ConcurrentHashMap<>();
 
 	public CachedLDrawFile getOrLoadFile(File file) throws IOException {
 		String key = file.getCanonicalPath();
@@ -80,6 +82,20 @@ public class LDrawLibraryCache {
 		return registry;
 	}
 
+	public LgeoCatalog getOrLoadLgeoCatalog(File lgeoDir) throws IOException {
+		if (lgeoDir == null || !lgeoDir.isDirectory()) {
+			return LgeoCatalog.empty();
+		}
+		String key = lgeoDir.getCanonicalPath();
+		LgeoCatalog existing = lgeoCache.get(key);
+		if (existing != null) {
+			return existing;
+		}
+		LgeoCatalog loaded = LgeoCatalog.load(lgeoDir);
+		lgeoCache.put(key, loaded);
+		return loaded;
+	}
+
 	public int getCachedFileCount() {
 		return fileCache.size();
 	}
@@ -87,6 +103,7 @@ public class LDrawLibraryCache {
 	public void clear() {
 		fileCache.clear();
 		colorCache.clear();
+		lgeoCache.clear();
 	}
 
 }

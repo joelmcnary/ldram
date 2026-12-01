@@ -37,6 +37,7 @@ public class TestUnifiedProcessor extends LDRAMUnifiedProcessor {
 	@Override
 	public List<File> renderScene(LDRAMParameters params,
 			ProcessingData processingData) throws IOException {
+		RenderingService.registerHandler(RenderingService.L4P_POV_RENDER, renderJobHandler);
 		RenderingService.registerHandler(RenderingService.L3P_POV_RENDER, renderJobHandler);
 		RenderingService.registerHandler(RenderingService.IMAGE_2D_RENDER, renderJobHandler);
 		return super.renderScene(params, processingData);

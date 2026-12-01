@@ -7,13 +7,14 @@ package org.ldram.l4p.api;
 import java.io.IOException;
 import java.io.Writer;
 
+import org.ldram.l4p.color.LDrawColor;
 import org.ldram.l4p.model.LDrawDocument;
 import org.ldram.l4p.model.LoadedScene;
 
 /**
- * Extension hook interface providing clean Phase 2 seams (e.g., LGEO part/color
- * overrides, per-actor ALPHA fading, custom shaders, and POV-Ray 3.7/3.8 SDL
- * emission) without altering the Phase 1 conversion pipeline.
+ * Extension hook interface enabling custom shaders, part/material override
+ * registries, and injected POV-Ray SDL blocks without altering the core
+ * conversion pipeline.
  */
 public interface L4PExtensionHook {
 
@@ -27,6 +28,10 @@ public interface L4PExtensionHook {
 	}
 
 	default String resolvePartOverride(LDrawDocument document, LoadedScene scene, L4PConfig config) {
+		return null;
+	}
+
+	default String resolveMaterialOverride(LDrawColor color, L4PConfig config) {
 		return null;
 	}
 

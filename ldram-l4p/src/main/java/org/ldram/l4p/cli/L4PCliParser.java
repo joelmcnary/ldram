@@ -17,6 +17,7 @@ import java.util.Map;
 import org.ldram.common.ldraw.graphics.ThreeDPoint;
 import org.ldram.l4p.api.L4PConfig;
 import org.ldram.l4p.camera.LightSpec;
+import org.ldram.l4p.lgeo.LgeoLibraryKind;
 
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
@@ -202,21 +203,45 @@ public final class L4PCliParser {
 		@Option(names = "-upd", description = "Legacy update check switch (informational in L4P).")
 		boolean updateCheckRequested;
 
-		// Phase 2 Reserved Switches
-		@Option(names = "-lgeo", description = "Phase 2: Enable LGEO part library.")
+		// Phase 2: LGEO & Anton Raves Switches
+		@Option(names = "-lgeo", description = "Enable LGEO part and color library.")
 		boolean lgeoRequested;
 
-		@Option(names = "-ar", description = "Phase 2: Enable Anton Raves part library.")
+		@Option(names = "-ar", description = "Enable Anton Raves part library.")
 		boolean antonRavesRequested;
 
-		@Option(names = "-nolgc", description = "Phase 2: Disable LGEO colors.")
+		@Option(names = "-nolgc", description = "Use LDraw colors with LGEO finishes.")
 		boolean noLgeoColors;
 
-		@Option(names = "-nolgcf", description = "Phase 2: Disable LGEO colors and finishes.")
+		@Option(names = "-nolgcf", description = "Use LDraw colors and L3P finishes with LGEO geometry.")
 		boolean noLgeoColorsAndFinishes;
 
-		@Option(names = "-lgd", paramLabel = "<dir>", description = "Phase 2: LGEO library directory.")
+		@Option(names = "-lgd", paramLabel = "<dir>", description = "LGEO library directory (overrides LGEODIR).")
 		File lgeoDir;
+
+		// Phase 2: Modern POV-Ray 3.7/3.8 & LDRAM Extensions
+		@Option(names = { "-pov37", "--pov37" }, description = "Emit modern POV-Ray 3.7+ SDL (srgb, assumed_gamma 1.0).")
+		boolean pov37;
+
+		@Option(names = "--pov-version", paramLabel = "<3.1|3.7>", description = "Select POV-Ray target compatibility mode (3.1 or 3.7).")
+		String povVersion;
+
+		@Option(names = { "-mesh2", "--mesh2" }, description = "Emit indexed mesh2 geometry instead of legacy mesh.")
+		boolean useMesh2;
+
+		@Option(names = { "-radiosity",
+					"--radiosity" }, arity = "0..1", fallbackValue = "normal", paramLabel = "[fast|normal|high]", description = "Enable POV-Ray radiosity preset (implies POV 3.7 mode).")
+		String radiosity;
+
+		@Option(names = { "-area-lights", "--area-lights" }, description = "Emit soft area_light light sources.")
+		boolean areaLights;
+
+		@Option(names = { "-hdri",
+					"--hdri" }, paramLabel = "<file>", description = "Emit HDRI spherical sky_sphere environment map.")
+		String hdriSkyFile;
+
+		@Option(names = "--no-actor-alpha", description = "Disable per-actor LDRAM ALPHA fading.")
+		boolean disableActorAlpha;
 
 		@Parameters(arity = "0..2", paramLabel = "FILE", description = "Input LDraw file and optional output .pov file.")
 		List<String> positionalFiles;
@@ -282,7 +307,7 @@ public final class L4PCliParser {
 			throw new IllegalArgumentException(e.getMessage(), e);
 		}
 
-		applyParsedSpec(config, spec, parseResult, acceptPositionalFiles);
+		applyParsedSpec(config, spec, parseResult, args, acceptPositionalFiles);
 	}
 
 	/**
@@ -352,7 +377,7 @@ public final class L4PCliParser {
 	}
 
 	private static void applyParsedSpec(L4PConfig config, L4PCliSpec spec, ParseResult parseResult,
-			boolean acceptPositionalFiles) {
+			List<String> rawArgs, boolean acceptPositionalFiles) {
 		if (acceptPositionalFiles && spec.positionalFiles != null) {
 			for (String pos : spec.positionalFiles) {
 				if (config.getInputPath() == null) {
@@ -568,12 +593,25 @@ public final class L4PCliParser {
 			config.setUpdateCheckRequested(true);
 		}
 
-		// Phase 2 Reserved Switches
-		if (spec.lgeoRequested) {
-			config.setLgeoRequested(true);
-		}
-		if (spec.antonRavesRequested) {
-			config.setAntonRavesRequested(true);
+		// Phase 2: LGEO & Anton Raves (preserve option order for precedence)
+		if (spec.lgeoRequested || spec.antonRavesRequested) {
+			for (String raw : rawArgs) {
+				if (raw == null) {
+					continue;
+				}
+				String t = raw.trim().toLowerCase(Locale.ROOT);
+				if ("-lgeo".equals(t)) {
+					config.addLgeoLibrary(LgeoLibraryKind.LGEO);
+				} else if ("-ar".equals(t)) {
+					config.addLgeoLibrary(LgeoLibraryKind.ANTON_RAVES);
+				}
+			}
+			if (spec.lgeoRequested) {
+				config.addLgeoLibrary(LgeoLibraryKind.LGEO);
+			}
+			if (spec.antonRavesRequested) {
+				config.addLgeoLibrary(LgeoLibraryKind.ANTON_RAVES);
+			}
 		}
 		if (spec.noLgeoColors) {
 			config.setNoLgeoColors(true);
@@ -584,6 +622,51 @@ public final class L4PCliParser {
 		}
 		if (spec.lgeoDir != null) {
 			config.setLgeoDir(spec.lgeoDir);
+		}
+
+		// Phase 2: Modern POV-Ray 3.7/3.8 & LDRAM Extensions
+		if (spec.pov37) {
+			config.setPovVersionMode(L4PConfig.PovVersionMode.POV_3_7);
+		}
+		if (spec.povVersion != null) {
+			String v = spec.povVersion.trim();
+			if ("3.7".equals(v) || "3.8".equals(v)) {
+				config.setPovVersionMode(L4PConfig.PovVersionMode.POV_3_7);
+			} else if ("3.1".equals(v)) {
+				config.setPovVersionMode(L4PConfig.PovVersionMode.POV_3_1);
+			} else {
+				throw new IllegalArgumentException("Unsupported --pov-version (expected 3.1 or 3.7): " + v);
+			}
+		}
+		if (spec.useMesh2) {
+			config.setUseMesh2(true);
+		}
+		if (parseResult.hasMatchedOption("--radiosity") || parseResult.hasMatchedOption("-radiosity")) {
+			config.setPovVersionMode(L4PConfig.PovVersionMode.POV_3_7);
+			String preset = (spec.radiosity == null || spec.radiosity.isBlank()) ? "normal"
+					: spec.radiosity.trim().toLowerCase(Locale.ROOT);
+			switch (preset) {
+			case "fast":
+				config.setRadiosityPreset(L4PConfig.RadiosityPreset.FAST);
+				break;
+			case "high":
+				config.setRadiosityPreset(L4PConfig.RadiosityPreset.HIGH);
+				break;
+			case "normal":
+				config.setRadiosityPreset(L4PConfig.RadiosityPreset.NORMAL);
+				break;
+			default:
+				throw new IllegalArgumentException("Invalid radiosity preset (fast|normal|high): " + preset);
+			}
+		}
+		if (spec.areaLights) {
+			config.setAreaLights(true);
+		}
+		if (spec.hdriSkyFile != null && !spec.hdriSkyFile.isBlank()) {
+			config.setHdriSkyFile(spec.hdriSkyFile.trim());
+		}
+		if (spec.disableActorAlpha) {
+			config.setActorAlphaEnabled(false);
 		}
 	}
 

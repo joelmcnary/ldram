@@ -15,6 +15,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Collections;
 import java.util.List;
 
+import org.ldram.common.ldraw.file.ProjectFile;
 import org.ldram.common.ldraw.util.LDrawParseIssue;
 import org.ldram.l4p.color.ColorRegistry;
 import org.ldram.l4p.config.SearchPathResolver;
@@ -129,6 +130,29 @@ public class L4PConverter {
 			throws IOException {
 		LDrawModelLoader loader = new LDrawModelLoader(libraryCache);
 		LoadedScene scene = loader.load(inputReader, virtualFileName, config);
+		if (!config.isCheckOnly()) {
+			PovGenerator.generate(scene, config, extensionHook, out);
+		}
+		int exitCode = scene.hasErrors() ? 1 : 0;
+		return new L4PResult(exitCode, null, scene, scene.getDiagnostics(), null);
+	}
+
+	/**
+	 * Converts an in-memory {@link ProjectFile} directly into POV-Ray SDL
+	 * without writing intermediate .mpd files to disk.
+	 */
+	public L4PResult convert(ProjectFile projectFile, L4PConfig config, Writer out) throws IOException {
+		return convert(projectFile, null, config, out);
+	}
+
+	/**
+	 * Converts an in-memory {@link ProjectFile} with an explicit display name
+	 * directly into POV-Ray SDL written to {@code out}.
+	 */
+	public L4PResult convert(ProjectFile projectFile, String displayName, L4PConfig config, Writer out)
+			throws IOException {
+		LDrawModelLoader loader = new LDrawModelLoader(libraryCache);
+		LoadedScene scene = loader.load(projectFile, displayName, config);
 		if (!config.isCheckOnly()) {
 			PovGenerator.generate(scene, config, extensionHook, out);
 		}

@@ -28,9 +28,10 @@ public final class PovGenerator {
 		effectiveHook.afterDefines(scene, config, out);
 
 		PovSceneWriter.writeIncludeSection("AtBeginning", config.getIncludeBeginningFile(), out);
+		PovMaterialWriter.writeLgeoIncludes(scene, config, out);
 
-		PovMaterialWriter.writeFinishesAndMacros(out);
-		PovMaterialWriter.writeUsedColors(scene, out);
+		PovMaterialWriter.writeFinishesAndMacros(config, out);
+		PovMaterialWriter.writeUsedColors(scene, config, effectiveHook, out);
 
 		PovGeometryWriter.writeAllDocuments(scene, config, effectiveHook, out);
 

@@ -168,7 +168,7 @@ public class LDRAMUnifiedProcessor {
 			job.setQuality(params.getQuality());
 			job.setCameraCommands(this.formatCameraOptions(commands.getCameraOptions()));
 			job.setRenderingType(
-					params.isImageMode() ? RenderingService.IMAGE_2D_RENDER : RenderingService.L3P_POV_RENDER);
+					params.isImageMode() ? RenderingService.IMAGE_2D_RENDER : RenderingService.L4P_POV_RENDER);
 			if (params.isRemoteRender()) {
 				job.setInputFileName(CommonDirectoryManager.getReferenceForFile(aFile));
 				job.setOutputImageFile(CommonDirectoryManager.getReferenceForFile(output));

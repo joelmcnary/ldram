@@ -7,7 +7,9 @@ package org.ldram.l4p.library;
 import java.io.File;
 import java.io.IOException;
 import java.io.Reader;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -17,6 +19,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+import org.ldram.common.ldram.file.ActorLine;
+import org.ldram.common.ldram.file.ObjectEndLine;
+import org.ldram.common.ldram.file.SceneExtensionHandler;
 import org.ldram.common.ldraw.file.BlankFileLine;
 import org.ldram.common.ldraw.file.Comment;
 import org.ldram.common.ldraw.file.LDrawColorFileLine;
@@ -43,6 +48,8 @@ import org.ldram.l4p.config.SearchPathResolver;
 import org.ldram.l4p.geometry.BoundingBoxCalculator;
 import org.ldram.l4p.geometry.CoplanarityChecker;
 import org.ldram.l4p.geometry.PrimitiveCatalog;
+import org.ldram.l4p.lgeo.LgeoCatalog;
+import org.ldram.l4p.lgeo.LgeoElementEntry;
 import org.ldram.l4p.model.BoundingBox;
 import org.ldram.l4p.model.LDrawDocument;
 import org.ldram.l4p.model.LDrawFileType;
@@ -50,6 +57,12 @@ import org.ldram.l4p.model.LoadedScene;
 import org.ldram.l4p.pov.PovIdentifierSanitizer;
 
 public class LDrawModelLoader {
+
+	static {
+		// Ensure 0 LDRAM NAME ... ALPHA and 0 LDRAM END lines are parsed into
+		// ActorLine / ObjectEndLine
+		SceneExtensionHandler.register();
+	}
 
 	private final LDrawLibraryCache libraryCache;
 
@@ -80,14 +93,38 @@ public class LDrawModelLoader {
 		return buildScene(null, virtualFileName, parsed, config, resolver);
 	}
 
+	/**
+	 * Loads an in-memory {@link ProjectFile} directly without touching disk for
+	 * the model/MPD input (Phase 2 extension).
+	 */
+	public LoadedScene load(ProjectFile projectFile, String displayName, L4PConfig config) throws IOException {
+		if (projectFile == null) {
+			throw new IllegalArgumentException("ProjectFile cannot be null");
+		}
+		String effectiveName = (displayName != null && !displayName.isBlank()) ? displayName
+				: (projectFile.getMainFile() != null && projectFile.getMainFile().getFileName() != null
+						? projectFile.getMainFile().getFileName()
+						: "model.mpd");
+		SearchPathResolver resolver = new SearchPathResolver(config.getLdrawDir(), new File("."));
+		LDrawParseResult<ProjectFile> wrapped = new LDrawParseResult<>(projectFile, List.of());
+		return buildScene(null, effectiveName, wrapped, config, resolver);
+	}
+
 	private LoadedScene buildScene(File inputFile, String displayFileName, LDrawParseResult<ProjectFile> parsedProject,
 			L4PConfig config, SearchPathResolver resolver) throws IOException {
 		List<LDrawParseIssue> diagnostics = new ArrayList<>(parsedProject.getIssues());
 
-		if (config.isLgeoRequested() || config.isAntonRavesRequested()) {
-			diagnostics.add(new LDrawParseIssue(displayFileName, 0, LDrawParseIssue.Severity.WARNING,
-					"LGEO / Anton Raves support (-lgeo / -ar) is scheduled for Phase 2; falling back to standard LDraw geometry.",
-					""));
+		LgeoCatalog lgeoCatalog = LgeoCatalog.empty();
+		if (config.isLgeoOrArEnabled()) {
+			File lgeoDir = LgeoCatalog.discoverLgeoDir(config.getLgeoDir(), resolver.getLdrawDir());
+			if (lgeoDir != null) {
+				lgeoCatalog = libraryCache.getOrLoadLgeoCatalog(lgeoDir);
+			}
+			if (!lgeoCatalog.isLoaded()) {
+				diagnostics.add(new LDrawParseIssue(displayFileName, 0, LDrawParseIssue.Severity.WARNING,
+						"LGEO / Anton Raves catalog (lg_elements.lst) not found; falling back to standard LDraw geometry.",
+						""));
+			}
 		}
 
 		File ldConfigFile = resolver.resolveLdConfigFile(config.getLdConfigPath(), config.isDisableLdConfig());
@@ -106,7 +143,7 @@ public class LDrawModelLoader {
 		String rootKey = "root:" + ProjectFile.normalizeFileName(displayFileName);
 		LDrawFileType rootType = classifyFileType(expandedMain, null, true, false);
 		LDrawDocument rootDoc = createDocument(rootKey, displayFileName, inputFile, expandedMain, isMpd, rootType,
-				false, null);
+				false, null, null);
 
 		Map<String, LDrawDocument> docsByKey = new LinkedHashMap<>();
 		Map<String, String> refResolutionMap = new LinkedHashMap<>();
@@ -114,6 +151,8 @@ public class LDrawModelLoader {
 		Set<String> activeStack = new HashSet<>();
 		Set<String> visited = new HashSet<>();
 		Set<Integer> usedColors = new LinkedHashSet<>();
+		Map<Integer, Set<Integer>> usedColorAlphas = new LinkedHashMap<>();
+		Map<String, Set<Integer>> submodelAlphaVariants = new LinkedHashMap<>();
 		Set<String> usedPovIdentifiers = new HashSet<>();
 
 		docsByKey.put(rootKey, rootDoc);
@@ -121,8 +160,9 @@ public class LDrawModelLoader {
 		boolean[] hasEmbeddedLights = new boolean[1];
 		int[] stepCount = new int[1];
 
-		traverseAndLoad(rootDoc, project, config, resolver, docsByKey, refResolutionMap, orderedDocs, activeStack,
-				visited, usedColors, defaultPartColor, diagnostics, hasEmbeddedLights, stepCount, true);
+		traverseAndLoad(rootDoc, project, config, resolver, lgeoCatalog, docsByKey, refResolutionMap, orderedDocs,
+				activeStack, visited, usedColors, usedColorAlphas, submodelAlphaVariants, defaultPartColor, 255,
+				diagnostics, hasEmbeddedLights, stepCount, true);
 
 		// Assign unique sanitized POV identifiers in topological order
 		for (LDrawDocument doc : orderedDocs) {
@@ -149,9 +189,13 @@ public class LDrawModelLoader {
 		int partsDat = 0;
 		int primsDat = 0;
 		int povEquivs = 0;
+		int lgeoParts = 0;
 		for (LDrawDocument doc : orderedDocs) {
 			if (doc.getFileType() == LDrawFileType.PART || doc.getFileType() == LDrawFileType.SUBPART) {
 				partsDat++;
+				if (doc.getLgeoElement() != null) {
+					lgeoParts++;
+				}
 			} else if (doc.getFileType() == LDrawFileType.PRIMITIVE) {
 				primsDat++;
 				if (doc.isSubstitutedPrimitive()) {
@@ -163,22 +207,23 @@ public class LDrawModelLoader {
 		int[] placedCounts = new int[2]; // [parts, studs]
 		countPlacedPartsAndStuds(rootDoc, docsByKey, refResolutionMap, placedCounts);
 
-		// Ensure at least default part color is present if root is a single
-		// uncolored part
 		if (usedColors.isEmpty()) {
 			usedColors.add(Integer.valueOf(defaultPartColor));
 		}
 
-		return new LoadedScene(inputFile, rootDoc, orderedDocs, docsByKey, refResolutionMap, usedColors, diagnostics,
-				colorRegistry, resolver, cameraBoxes, rootDoc.getLocalBoundingBox(), partsDat, primsDat,
-				orderedDocs.size(), povEquivs, placedCounts[0], placedCounts[1], stepCount[0], hasEmbeddedLights[0]);
+		return new LoadedScene(inputFile, rootDoc, orderedDocs, docsByKey, refResolutionMap, usedColors,
+				usedColorAlphas, submodelAlphaVariants, diagnostics, colorRegistry, lgeoCatalog, resolver, cameraBoxes,
+				rootDoc.getLocalBoundingBox(), partsDat, primsDat, orderedDocs.size(), povEquivs, lgeoParts,
+				placedCounts[0], placedCounts[1], stepCount[0], hasEmbeddedLights[0]);
 	}
 
 	private void traverseAndLoad(LDrawDocument doc, ProjectFile mpdProject, L4PConfig config,
-			SearchPathResolver resolver, Map<String, LDrawDocument> docsByKey, Map<String, String> refResolutionMap,
-			List<LDrawDocument> orderedDocs, Set<String> activeStack, Set<String> visited, Set<Integer> usedColors,
-			int inheritedColor, List<LDrawParseIssue> diagnostics, boolean[] hasEmbeddedLights, int[] stepCount,
-			boolean isRoot) throws IOException {
+			SearchPathResolver resolver, LgeoCatalog lgeoCatalog, Map<String, LDrawDocument> docsByKey,
+			Map<String, String> refResolutionMap, List<LDrawDocument> orderedDocs, Set<String> activeStack,
+			Set<String> visited, Set<Integer> usedColors, Map<Integer, Set<Integer>> usedColorAlphas,
+			Map<String, Set<Integer>> submodelAlphaVariants, int inheritedColor, int parentAlpha,
+			List<LDrawParseIssue> diagnostics, boolean[] hasEmbeddedLights, int[] stepCount, boolean isRoot)
+			throws IOException {
 		String key = doc.getCanonicalKey();
 		activeStack.add(key);
 
@@ -193,8 +238,29 @@ public class LDrawModelLoader {
 			return;
 		}
 
+		Deque<Integer> multiLineAlphaStack = new ArrayDeque<>();
+		Integer pendingSingleLineAlpha = null;
+
 		for (LDrawFileLine line : doc.getLdrawFile().getFileLineList()) {
 			if (line instanceof BlankFileLine || line instanceof ProjectFileLine || line instanceof ProjectNoFileLine) {
+				continue;
+			}
+			if (config.isActorAlphaEnabled() && line instanceof ActorLine) {
+				ActorLine actor = (ActorLine) line;
+				int clamped = Math.max(0, Math.min(255, actor.getAlpha()));
+				if (actor.isMultiLined()) {
+					multiLineAlphaStack.push(Integer.valueOf(clamped));
+					pendingSingleLineAlpha = null;
+				} else {
+					pendingSingleLineAlpha = Integer.valueOf(clamped);
+				}
+				continue;
+			}
+			if (config.isActorAlphaEnabled() && line instanceof ObjectEndLine) {
+				if (!multiLineAlphaStack.isEmpty()) {
+					multiLineAlphaStack.pop();
+				}
+				pendingSingleLineAlpha = null;
 				continue;
 			}
 			if (line instanceof StepLine) {
@@ -207,8 +273,11 @@ public class LDrawModelLoader {
 				continue;
 			}
 
+			int currentAlpha = computeEffectiveAlpha(parentAlpha, multiLineAlphaStack, pendingSingleLineAlpha);
+			pendingSingleLineAlpha = null;
+
 			// Duplicate line check (first visit only)
-			if (firstVisit && seenLines != null && config.getWarningLevel() >= 1) {
+			if (firstVisit && seenLines != null && config.getWarningLevel() >= 1 && line.getLineType() != null) {
 				String normalizedLine = line.getLine().trim();
 				Integer prevLine = seenLines.putIfAbsent(normalizedLine, Integer.valueOf(line.getSourceLineNumber()));
 				if (prevLine != null) {
@@ -241,7 +310,7 @@ public class LDrawModelLoader {
 				int effectiveColor = (lineColor == 16 || lineColor == 24) ? inheritedColor : lineColor;
 
 				if (line instanceof Triangle || line instanceof Quadrilateral) {
-					usedColors.add(Integer.valueOf(effectiveColor));
+					recordColorUsage(usedColors, usedColorAlphas, effectiveColor, currentAlpha);
 					if (firstVisit && line instanceof Quadrilateral && config.getWarningLevel() >= 1) {
 						Quadrilateral q = (Quadrilateral) line;
 						double angle = CoplanarityChecker.maxQuadNonPlanarityDegrees(q.getPoint1(), q.getPoint2(),
@@ -269,8 +338,8 @@ public class LDrawModelLoader {
 						continue;
 					}
 
-					LDrawDocument childDoc = resolveSubFile(subName, mpdProject, config, resolver, docsByKey,
-							diagnostics, doc.getDisplayName(), line.getSourceLineNumber());
+					LDrawDocument childDoc = resolveSubFile(subName, mpdProject, config, resolver, lgeoCatalog,
+							docsByKey, diagnostics, doc.getDisplayName(), line.getSourceLineNumber());
 					if (childDoc == null) {
 						continue;
 					}
@@ -281,9 +350,9 @@ public class LDrawModelLoader {
 					}
 
 					if (lineColor != 16 && lineColor != 24) {
-						usedColors.add(Integer.valueOf(lineColor));
-					} else if (childDoc.isSubstitutedPrimitive() || isRoot) {
-						usedColors.add(Integer.valueOf(effectiveColor));
+						recordColorUsage(usedColors, usedColorAlphas, lineColor, currentAlpha);
+					} else if (childDoc.isSubstitutedPrimitive() || isRoot || currentAlpha < 255) {
+						recordColorUsage(usedColors, usedColorAlphas, effectiveColor, currentAlpha);
 					}
 
 					if (activeStack.contains(childDoc.getCanonicalKey())) {
@@ -293,10 +362,19 @@ public class LDrawModelLoader {
 						continue;
 					}
 
-					if (!visited.contains(childDoc.getCanonicalKey())) {
-						traverseAndLoad(childDoc, mpdProject, config, resolver, docsByKey, refResolutionMap,
-								orderedDocs, activeStack, visited, usedColors, effectiveColor, diagnostics,
-								hasEmbeddedLights, stepCount, false);
+					if (currentAlpha > 0 && currentAlpha < 255 && childDoc.getFileType() == LDrawFileType.SUBMODEL) {
+						submodelAlphaVariants
+								.computeIfAbsent(childDoc.getCanonicalKey(), k -> new LinkedHashSet<>())
+								.add(Integer.valueOf(currentAlpha));
+					}
+
+					boolean needAlphaRetraverse = currentAlpha > 0 && currentAlpha < 255
+							&& childDoc.getFileType() == LDrawFileType.SUBMODEL;
+					if (!visited.contains(childDoc.getCanonicalKey()) || needAlphaRetraverse) {
+						traverseAndLoad(childDoc, mpdProject, config, resolver, lgeoCatalog, docsByKey,
+								refResolutionMap, orderedDocs, activeStack, visited, usedColors, usedColorAlphas,
+								submodelAlphaVariants, effectiveColor, currentAlpha, diagnostics, hasEmbeddedLights,
+								stepCount, false);
 					}
 				}
 			}
@@ -309,12 +387,37 @@ public class LDrawModelLoader {
 		}
 	}
 
+	public static int combineAlpha(int parentAlpha, int localAlpha) {
+		return (int) Math.round((parentAlpha * localAlpha) / 255.0);
+	}
+
+	private static int computeEffectiveAlpha(int parentAlpha, Deque<Integer> stack, Integer pendingSingle) {
+		int alpha = parentAlpha;
+		for (Integer a : stack) {
+			alpha = combineAlpha(alpha, a.intValue());
+		}
+		if (pendingSingle != null) {
+			alpha = combineAlpha(alpha, pendingSingle.intValue());
+		}
+		return Math.max(0, Math.min(255, alpha));
+	}
+
+	private static void recordColorUsage(Set<Integer> usedColors, Map<Integer, Set<Integer>> usedColorAlphas,
+			int colorCode, int alpha) {
+		usedColors.add(Integer.valueOf(colorCode));
+		if (alpha > 0 && alpha < 255) {
+			usedColorAlphas.computeIfAbsent(Integer.valueOf(colorCode), k -> new LinkedHashSet<>())
+					.add(Integer.valueOf(alpha));
+		}
+	}
+
 	private LDrawDocument resolveSubFile(String rawRef, ProjectFile mpdProject, L4PConfig config,
-			SearchPathResolver resolver, Map<String, LDrawDocument> docsByKey, List<LDrawParseIssue> diagnostics,
-			String parentName, int lineNumber) throws IOException {
+			SearchPathResolver resolver, LgeoCatalog lgeoCatalog, Map<String, LDrawDocument> docsByKey,
+			List<LDrawParseIssue> diagnostics, String parentName, int lineNumber) throws IOException {
 		String normRef = ProjectFile.normalizeFileName(rawRef);
 
-		// 1. Check embedded MPD subfiles first (never substituted as primitives!)
+		// 1. Check embedded MPD subfiles first (never substituted as primitives
+		// or LGEO!)
 		LDrawFile embedded = mpdProject.getFile(rawRef);
 		if (embedded != null && embedded != mpdProject.getMainFile()) {
 			String mpdKey = "mpd:" + normRef;
@@ -325,30 +428,33 @@ public class LDrawModelLoader {
 			LDrawFile expanded = LegacyTransformExpander.expand(embedded);
 			LDrawFileType type = classifyFileType(expanded, null, false, true);
 			LDrawDocument created = createDocument(mpdKey, embedded.getFileName(), null, expanded, true, type, false,
-					null);
+					null, null);
 			docsByKey.put(mpdKey, created);
 			return created;
 		}
 
-		// 2. Check primitive substitution BEFORE disk load if primitive
-		// substitution is enabled
-		// (still look up on disk if available to verify existence & type)
+		// 2. Look up on disk and check primitive / LGEO substitution
 		SearchPathResolver.ResolvedFile resolved = resolver.resolveExternalFile(rawRef);
 		PrimitiveCatalog.PrimitiveEquivalent primEq = config.isPrimitiveSubstitution()
 				? PrimitiveCatalog.lookup(rawRef)
 				: null;
+		String lgeoPrimCode = (config.isLgeoRequested() && lgeoCatalog.isLoaded())
+				? LgeoCatalog.lookupLgeoPrimitivePovCode(rawRef)
+				: null;
 
 		if (resolved == null) {
-			if (primEq != null) {
-				String primKey = "prim:" + primEq.getNormalizedName();
+			if (primEq != null || lgeoPrimCode != null) {
+				String primKey = "prim:" + (primEq != null ? primEq.getNormalizedName()
+						: PrimitiveCatalog.stripNumericPrimitiveDir(rawRef));
 				LDrawDocument existing = docsByKey.get(primKey);
 				if (existing != null) {
 					return existing;
 				}
 				LDrawFile synthetic = new LDrawFile();
 				synthetic.setFileName(rawRef);
+				String povCode = lgeoPrimCode != null ? lgeoPrimCode : primEq.getPovCode();
 				LDrawDocument created = createDocument(primKey, rawRef, null, synthetic, false, LDrawFileType.PRIMITIVE,
-						true, primEq.getPovCode());
+						true, povCode, null);
 				docsByKey.put(primKey, created);
 				return created;
 			}
@@ -368,19 +474,30 @@ public class LDrawModelLoader {
 		LDrawFile ldrawFile = cached.getFile();
 		LDrawFileType type = classifyFileType(ldrawFile, resolved.getSearchDir(), false, false);
 
-		boolean substitute = primEq != null && type == LDrawFileType.PRIMITIVE;
-		String povCode = substitute ? primEq.getPovCode() : null;
+		boolean substitute = (primEq != null || lgeoPrimCode != null) && type == LDrawFileType.PRIMITIVE;
+		String povCode = null;
+		if (substitute) {
+			povCode = lgeoPrimCode != null ? lgeoPrimCode : primEq.getPovCode();
+		}
+
+		LgeoElementEntry lgeoEntry = null;
+		if (type == LDrawFileType.PART && config.isLgeoOrArEnabled() && lgeoCatalog.isLoaded()) {
+			lgeoEntry = lgeoCatalog.lookupElement(rawRef, config.getEffectiveLgeoLibraryOrder());
+		}
+
 		LDrawDocument created = createDocument(fileKey, rawRef.trim(), file, ldrawFile, false, type, substitute,
-				povCode);
+				povCode, lgeoEntry);
 		docsByKey.put(fileKey, created);
 		return created;
 	}
 
 	private static LDrawDocument createDocument(String key, String displayName, File sourceFile, LDrawFile ldrawFile,
-			boolean embeddedInMpd, LDrawFileType fileType, boolean substitutedPrimitive, String primitivePovCode) {
+			boolean embeddedInMpd, LDrawFileType fileType, boolean substitutedPrimitive, String primitivePovCode,
+			LgeoElementEntry lgeoElement) {
 		LDrawDocument doc = new LDrawDocument(key, displayName, sourceFile, ldrawFile, embeddedInMpd, fileType);
 		doc.setSubstitutedPrimitive(substitutedPrimitive);
 		doc.setPrimitivePovCode(primitivePovCode);
+		doc.setLgeoElement(lgeoElement);
 		extractMetadata(doc);
 		return doc;
 	}
@@ -411,7 +528,6 @@ public class LDrawModelLoader {
 		if (isRootModel) {
 			return LDrawFileType.MODEL;
 		}
-		// 1. Official !LDRAW_ORG header detection
 		for (LDrawFileLine line : file.getFileLineList()) {
 			if (line instanceof LDrawOrgLine) {
 				LDrawOrgLine org = (LDrawOrgLine) line;
@@ -445,7 +561,6 @@ public class LDrawModelLoader {
 				}
 			}
 		}
-		// 2. Fallback to SearchDir flags
 		if (searchDir != null) {
 			if (searchDir.isDefaultPrimitive()) {
 				return LDrawFileType.PRIMITIVE;
@@ -454,7 +569,6 @@ public class LDrawModelLoader {
 				return LDrawFileType.PART;
 			}
 		}
-		// 3. Default for MPD submodels vs external files
 		return isMpdSubmodel ? LDrawFileType.SUBMODEL : LDrawFileType.PART;
 	}
 

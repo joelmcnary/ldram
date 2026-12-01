@@ -10,6 +10,7 @@ import java.util.List;
 
 import org.ldram.common.ldraw.graphics.ThreeDPoint;
 import org.ldram.l4p.camera.LightSpec;
+import org.ldram.l4p.lgeo.LgeoLibraryKind;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -32,6 +33,14 @@ public class L4PConfig {
 
 	public enum StepClockMode {
 		NONE, ALL, MODEL_ONLY
+	}
+
+	public enum PovVersionMode {
+		POV_3_1, POV_3_7
+	}
+
+	public enum RadiosityPreset {
+		NONE, FAST, NORMAL, HIGH
 	}
 
 	// Input / Output & Environment
@@ -98,12 +107,21 @@ public class L4PConfig {
 	private boolean launchPovRequested;
 	private boolean updateCheckRequested;
 
-	// Phase 2 Reserved Switches (parsed cleanly with warning in Phase 1)
+	// Phase 2: LGEO & Anton Raves
 	private boolean lgeoRequested;
 	private boolean antonRavesRequested;
 	private boolean noLgeoColors;
 	private boolean noLgeoFinishes;
 	private File lgeoDir;
+	private List<LgeoLibraryKind> lgeoLibraryOrder = new ArrayList<>();
+
+	// Phase 2: Modern POV-Ray 3.7/3.8 Output & LDRAM Extensions
+	private PovVersionMode povVersionMode = PovVersionMode.POV_3_1;
+	private boolean useMesh2;
+	private RadiosityPreset radiosityPreset = RadiosityPreset.NONE;
+	private boolean areaLights;
+	private String hdriSkyFile;
+	private boolean actorAlphaEnabled = true;
 
 	// Original commandline string for header comment
 	private String rawCommandLine;
@@ -117,6 +135,36 @@ public class L4PConfig {
 
 	public void addLight(LightSpec light) {
 		this.lights.add(light);
+	}
+
+	public void addLgeoLibrary(LgeoLibraryKind kind) {
+		if (kind == LgeoLibraryKind.LGEO) {
+			this.lgeoRequested = true;
+		} else if (kind == LgeoLibraryKind.ANTON_RAVES) {
+			this.antonRavesRequested = true;
+		}
+		if (!this.lgeoLibraryOrder.contains(kind)) {
+			this.lgeoLibraryOrder.add(kind);
+		}
+	}
+
+	public List<LgeoLibraryKind> getEffectiveLgeoLibraryOrder() {
+		List<LgeoLibraryKind> order = new ArrayList<>(this.lgeoLibraryOrder);
+		if (this.lgeoRequested && !order.contains(LgeoLibraryKind.LGEO)) {
+			order.add(LgeoLibraryKind.LGEO);
+		}
+		if (this.antonRavesRequested && !order.contains(LgeoLibraryKind.ANTON_RAVES)) {
+			order.add(LgeoLibraryKind.ANTON_RAVES);
+		}
+		return order;
+	}
+
+	public boolean isLgeoOrArEnabled() {
+		return this.lgeoRequested || this.antonRavesRequested || !this.lgeoLibraryOrder.isEmpty();
+	}
+
+	public boolean isModernPovMode() {
+		return this.povVersionMode == PovVersionMode.POV_3_7;
 	}
 
 }

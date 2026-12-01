@@ -1,15 +1,16 @@
 /*
  * Part of the LDRAM suite of tools
- * Copyright (c) 2022 Joel McNary
+ * Copyright (c) 2026 Joel McNary
  */
 package org.ldram.desktop;
 
 import java.io.File;
 import java.io.IOException;
 
-import org.apache.commons.cli.ParseException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
+import picocli.CommandLine;
 
 public class CommandLineIntepreterTest {
 
@@ -18,19 +19,13 @@ public class CommandLineIntepreterTest {
 		// Given a command line ""
 		String[] argv = new String[] {};
 		// When the Command line is parsed
-		Throwable t = null;
-		try {
-			new LDRAMCommandLineIntepreter().buildDataFromCommandLine(argv);
-		} catch (IOException | ParseException e) {
-			t = e;
-		}
-
-		// Then an error is Thrown
-		Assertions.assertNotNull(t);
+		// Then an IOException is thrown
+		Assertions.assertThrows(IOException.class,
+				() -> new LDRAMCommandLineIntepreter().buildDataFromCommandLine(argv));
 	}
 
 	@Test
-	public void testCommandLineWithOnlyInputFileSpecified() throws IOException, ParseException {
+	public void testCommandLineWithOnlyInputFileSpecified() throws IOException {
 		// Given a command line "MyScene.ldram"
 		String[] argv = new String[] { "MyScene.ldram" };
 
@@ -72,11 +67,8 @@ public class CommandLineIntepreterTest {
 	}
 
 	@Test
-	public void testCommandLineWithAllOptions() throws IOException, ParseException {
-
-		// Given a command line "-i -b /builds/ldram/test/ -r 60 -o
-		// /builds/ldram/output -sf 40 -ef 70 -m /builds/ldram/movie.mp4 -a
-		// /builds/ldram/audio.mp3 -k -sk 2 MyScene.ldram"
+	public void testCommandLineWithAllOptions() throws IOException {
+		// Given a command line with all short options
 		String[] argv = new String[] {
 					"-i",
 					"-b",
@@ -96,43 +88,53 @@ public class CommandLineIntepreterTest {
 					"-k",
 					"-sk",
 					"2",
+					"-w",
+					"1920",
+					"-h",
+					"1080",
+					"-rr",
+					"/builds/ldram/remote",
 					"MyScene.ldram" };
 
 		// When the Command line is parsed
 		LDRAMParameters data = new LDRAMCommandLineIntepreter().buildDataFromCommandLine(argv);
 
-		// Then the processing data build directory is "/builds/ldram/test/"
+		// Then all options are populated accurately
 		Assertions.assertEquals(new File("/builds/ldram/test/"), data.getLDRAMFrameDirectory());
-
-		// And the processing data is in image mode
 		Assertions.assertTrue(data.isImageMode());
-
-		// And the frame rate is 60
 		Assertions.assertEquals(60.0, data.getFramesPerSecond(), 0.00001);
-
-		// And the output directory is "/builds/ldram/output"
 		Assertions.assertEquals(new File("/builds/ldram/output"), data.getRenderedFrameDirectory());
-
-		// And the start render frame is 40
 		Assertions.assertEquals(Long.valueOf(40), data.getStartRenderFrame());
-
-		// And the end render frame is null
 		Assertions.assertEquals(Long.valueOf(70), data.getEndRenderFrame());
-
-		// And the movie file is "/builds/ldram/movie.mp4"
 		Assertions.assertEquals(new File("/builds/ldram/movie.mp4"), data.getMovieFile());
-
-		// And the audio track is "/builds/ldram/audio.mp3"
 		Assertions.assertEquals(new File("/builds/ldram/audio.mp3"), data.getAudioTrack());
-
-		// And the keep intermediate files is true
 		Assertions.assertTrue(data.isKeepIntermediate());
-
-		// And the skipFrames is 2
 		Assertions.assertEquals(Long.valueOf(2L), data.getSkipFrames());
-
-		// And the input file name is "MyScene.ldram"
+		Assertions.assertEquals(1920, data.getImageWidth());
+		Assertions.assertEquals(1080, data.getImageHeight());
+		Assertions.assertTrue(data.isRemoteRender());
+		Assertions.assertEquals(new File("/builds/ldram/remote"), data.getRemoteRendererMonitorLocation());
 		Assertions.assertEquals(new File("MyScene.ldram"), data.getScript());
+	}
+
+	@Test
+	public void testLongOptionsAndGuiMode() throws IOException {
+		LDRAMCommandLineIntepreter interpreter = new LDRAMCommandLineIntepreter();
+		LDRAMParameters data = interpreter.buildDataFromCommandLine(
+				new String[] { "--gui", "--buildDir=/tmp/build", "--fps=24", "--startFrame=10" });
+
+		Assertions.assertTrue(interpreter.isUserInterfaceGraphical());
+		Assertions.assertEquals(new File("/tmp/build"), data.getLDRAMFrameDirectory());
+		Assertions.assertEquals(24.0, data.getFramesPerSecond(), 0.00001);
+		Assertions.assertEquals(Long.valueOf(10L), data.getStartRenderFrame());
+		Assertions.assertNull(data.getScript());
+	}
+
+	@Test
+	public void testUnknownOptionThrowsParameterException() {
+		Assertions.assertThrows(CommandLine.ParameterException.class,
+				() -> new LDRAMCommandLineIntepreter()
+						.buildDataFromCommandLine(new String[] { "--unknown", "MyScene.ldram" }));
 	}
 
 }

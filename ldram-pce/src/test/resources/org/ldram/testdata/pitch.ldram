@@ -1,0 +1,11 @@
+#SCENE "plane.mpd";
+0 SHIFT (CAMERA, !{0, 0, -600}, 0, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{00,0,0}, 0, ABSOLUTE);
+0 ROTATE (plane::prop1, @{0,0,11520}, 8);
+0 ROTATE (plane::prop2, @{0,0,11520}, 8);
+0 ROTATE (plane::prop3, @{0,0,11520}, 8);
+0 ROTATE (plane::prop4, @{0,0,11520}, 8);
+0 ROTATE (plane, @{45,0,0}, 2);
+2 ROTATE (plane, @{-90,0,0}, 4);
+6 ROTATE (plane, @{45,0,0}, 2);
+8 END;

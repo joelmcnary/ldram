@@ -1,0 +1,7 @@
+#SCENE "axes.mpd";
+0 SHIFT (CAMERA, !{0, 0, -600}, 0, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{0,0,0}, 0, ABSOLUTE);
+0 ROTATE (xyzcoordspace, @{45,0,0}, 2);
+2 ROTATE (xyzcoordspace, @{-90,0,0}, 4);
+6 ROTATE (xyzcoordspace, @{45,0,0}, 2);
+8 END;

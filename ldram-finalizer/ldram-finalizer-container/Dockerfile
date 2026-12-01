@@ -1,0 +1,45 @@
+FROM ubuntu:20.04
+
+ARG maven_repo=maven-snapshots
+ARG ldram_renderagent_version=1.0-SNAPSHOT
+
+RUN apt-get update && \
+    apt-get install -y ffmpeg \
+    curl \
+    unzip \
+    wget \
+    java-common
+    	
+# Install Java
+RUN wget -O /amazon-corretto-17-x64-linux-jdk.deb https://corretto.aws/downloads/latest/amazon-corretto-17-x64-linux-jdk.deb && \
+    dpkg --install /amazon-corretto-17-x64-linux-jdk.deb
+
+ENV JAVA_HOME=/usr/lib/jvm/default-jvm
+ENV PATH=$PATH:/usr/lib/jvm/default-jvm/bin
+
+# Create a directory for ldram
+RUN mkdir /ldram
+
+#Hack to not cache the layer from this point
+ARG BUILDDATE=unknown
+RUN echo ${BUILDDATE} > /skipcache
+
+#Copy the application.properties
+COPY application.properties /ldram
+
+#Create the working directory
+RUN mkdir /ldram-working
+
+# Download the LDRAM Rendering Agent jar
+RUN curl -L -X GET "http://nexus.delawarebay/service/rest/v1/search/assets/download?sort=version&repository=$maven_repo&maven.groupId=org.ldram&maven.artifactId=ldram-finalizer-standalone&maven.baseVersion=$ldram_renderagent_version&maven.extension=jar" -H "accept: application/json" -o /ldram/LDRAMFinalizer.jar
+
+# uninstall utilities
+RUN apt-get --purge remove -y curl unzip wget
+
+#Remove the hack skipcache file
+RUN rm /skipcache
+
+ENTRYPOINT ["java", "-Dapplication.properties.location=/ldram/application.properties", "-jar", "/ldram/LDRAMFinalizer.jar"]
+
+
+

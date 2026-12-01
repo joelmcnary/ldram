@@ -1,0 +1,16 @@
+#SCENE "MagicSpaceKnight.mpd";
+
+0 ROTATE (CAMERA_GLOBE, @{30,-30,0}, &1, ABSOLUTE);
+0 ADD (Acts::RightArm, Acts::RightHand, Hand);
+.5 SHIFT (LaserSword, !{0,-8, 0}, .5);
+1 SHIFT (LaserSword, !{160,0, 0}, 1.5);
+2.5 ADD (Acts::RightArm::Hand, LaserSword, ls);
+2.5 TRANSLATE (Acts::RightArm::Hand::ls, #{
+  0, 17.076, -5.776,
+  1, 0, 0,
+  0, -0.965926, 0.258819,
+  0, -0.258819, -0.965926}, 1.5, ABSOLUTE);
+4 ROTATE (Acts::RightArm, @{-45, 0, 0}, 1);
+5 ROTATE (Acts::RightArm::Hand, @{0, 45, 0}, 1);
+6 ROTATE (Acts::RightArm::Hand, @{0, -45, 0}, 1);
+8 END;

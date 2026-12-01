@@ -1,0 +1,9 @@
+@class Door{
+  @method openDoor(number duration){
+    0 ROTATE (this, @{0, -90, 0}, duration);
+  }
+  
+  @method closeDoor(number duration){
+    0 ROTATE (this, @{0, 90, 0}, duration);
+  }
+}

@@ -1,0 +1,52 @@
+@module Falling {
+
+   @function number linearPosition(number start, number end, number duration, number elapsed) {
+       number delta = (end-start)/duration;
+       number retVal = (delta * elapsed) + start;
+       return retVal;
+   }
+   
+   @function number accelerationPosition(number start, number limit, number duration, number elapsed, number initialVelocity, number acceleration) {
+       number result = start + (initialVelocity * elapsed) + (elapsed^2 * acceleration)/2;
+       if(result - start > limit - start){
+           return limit;
+       }
+       return result;
+   }
+   
+   @function t_data T_LinearDrop(number endpoint) {
+       t_data startTransformation = actor.dataAt(&startTime-1);
+       point startPosition = startTransformation.getPosition();
+       number startY = startPosition.getY();
+       number duration = endTime - startTime;
+   
+       number deltaPosition = (endpoint - startY)/duration;
+       number shift = deltaPosition * ordinal;
+       number currentY = shift + startY;
+   
+       point newPosition = !{
+               startPosition.getX(),
+               currentY,
+               startPosition.getZ()};
+               
+       return <newPosition, startTransformation.getRotation(), startTransformation.getScale()>;
+   }
+
+   @function t_data T_AcceleratedDrop(number limit, number accelerationDueToGravity) {
+       t_data startTransformation = actor.dataAt(&startTime-1);
+       point startPosition = startTransformation.getPosition();
+       number startY = startPosition.getY();
+   
+       number currentY = startY + (0 * ordinal) + (ordinal^2 * accelerationDueToGravity)/2;
+       if(currentY - startY > limit - startY){
+           currentY = limit;
+       }
+           
+       point newPosition = !{
+               startPosition.getX(),
+               currentY,
+               startPosition.getZ()};
+               
+       return <newPosition, startTransformation.getRotation(), startTransformation.getScale()>;
+   }
+}

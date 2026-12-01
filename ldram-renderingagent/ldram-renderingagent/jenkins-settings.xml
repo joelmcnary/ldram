@@ -1,0 +1,17 @@
+<settings>
+  <servers>
+   <server>
+      <id>nexus-snapshots</id>
+      <username>jenkins</username>
+      <password>3Ndrwign</password>
+   </server>
+  </servers>
+  <mirrors>
+    <mirror>
+      <id>nexus.local</id>
+      <name>Maven Repository Manager running on repo.mycompany.com</name>
+      <url>http://nexus.delawarebay/repository/maven-central/</url>
+      <mirrorOf>*</mirrorOf>
+    </mirror>
+  </mirrors>
+</settings>

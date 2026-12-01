@@ -1,0 +1,7 @@
+#SCENE "TitleSequence.ldraw";
+
+0 HIDE (TitleCard, 0);
+0 SCALE(TitleCard, ${.01, .01, 1}, 0)
+10 SHOW (TitleCard, 0)
+10 SCALE (TitleCard, ${1, 1, 1}, 15)
+30 END;

@@ -1,0 +1,1 @@
+java -Dapplication.properties.location=c:/Code/ldram-int-tests/ldram.properties -jar c:/test/LDRAM.jar -b c:/Code/ldram-int-tests/rotate/build -o c:/Code/ldram-int-tests/rotate/output -m c:/Code/ldram-int-tests/rotate/Rotate.mp4 -k c:/Code/ldram-int-tests/Rotate.ldram

@@ -1,0 +1,2 @@
+
+C:\test\ldram-test>java -Dapplication.properties.location=c:/test/ldram-test/ldram.properties -jar c:/test/LDRAM.jar -b c:/test/ldram-test/camera-look-at/build -o c:/test/ldram-test/camera-look-at/output -m c:/test/ldram-test/camera-look-at/CameraLookAt.mp4 -k c:/test/ldram-test/CameraLookAt.ldram 

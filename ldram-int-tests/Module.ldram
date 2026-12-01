@@ -1,0 +1,8 @@
+#SCENE "twobricks.mpd";
+#USE "TestModule.ldram";
+
+2 SHIFT (brick2, !{0, -40, 0}, 2);
+4 TRANSFORM (brick2, @TestModule.testFunction(!{-80, 0, 0}, 720), 2);
+4 ROTATE (brick2, @{0, -270, 0}, 2);
+6 SHIFT (brick2, !{0, 16, 0}, 2);
+8 END;

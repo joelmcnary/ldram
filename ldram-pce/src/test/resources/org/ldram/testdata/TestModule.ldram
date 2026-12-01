@@ -1,0 +1,63 @@
+@module TestModule{
+// We want to rotate the brick top-over-bottom twice
+// (720 degree rotation along the z axis) while at the
+// same time moving the object to the destination at a
+// changing speed, such the the object covers 1/20 the
+// distance between itself and the destination until the
+// end time, when it reaches its destination
+
+// Transformations are just like regular functions, except
+// they must return either a t_data or a matrix
+// and they have the following variables pre-scoped (they do not
+// need to be passed in as parameters):
+// target (object), lastTime (number), time (number), 
+// startTime (number), endTime (number)
+
+//
+// For any of the language t_data types, you can call any supported
+// java operation.  Please refer to the JavaDoc for those
+// methods; particularly for TransformationData (data),
+// TransformationMatrix (matrix), ThreeDPoint (point),
+// RotationData (rotation), and ScaleData (scale)
+//
+
+@function t_data testFunction(point relativeDestination, number degZrot){
+    t_data startTransformation = actor.dataAt(&startTime-1);
+    point startPosition = startTransformation.getPosition();
+
+    point absoluteDestination = !{
+        startPosition.getX() + relativeDestination.getX(),
+        startPosition.getY() + relativeDestination.getY(),
+        startPosition.getZ() + relativeDestination.getZ()};
+    
+    t_data currentTransformation = actor.dataAt(time);
+    point currentPosition = currentTransformation.getPosition();
+    
+    point dPosition = absoluteDestination;
+    
+    if(time < &endTime-1){
+        number dx = (absoluteDestination.getX() - currentPosition.getX()) * 1/20;
+        number dy = (absoluteDestination.getY() - currentPosition.getY()) * 1/20;
+        number dz = (absoluteDestination.getZ() - currentPosition.getZ()) * 1/20;
+
+        dPosition = !{
+            currentPosition.getX() + dx,
+            currentPosition.getY() + dy,
+            currentPosition.getZ() + dz};
+    }
+
+    number duration = endTime - startTime;
+    number percentageComplete = ordinal / duration;
+
+    number percentageRotation = degZrot * percentageComplete;
+    
+    rotation currentRotation = currentTransformation.getRotation();
+    rotation newRotation = @{
+        currentRotation.getPitch(),
+        currentRotation.getYaw(),
+        percentageRotation
+    };
+    
+    return <dPosition, newRotation, currentTransformation.getScale()>;
+}
+}

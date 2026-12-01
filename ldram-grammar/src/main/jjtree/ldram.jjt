@@ -1,0 +1,1083 @@
+options {
+  STATIC=false;
+  MULTI=true;
+  NODE_PREFIX="LDRAM";
+}
+
+PARSER_BEGIN(LDRAMParser)
+package jam.hobbies.ldram.grammar;
+
+public class LDRAMParser {
+
+  public static void main(String[] argv) throws ParseException {
+    LDRAMParser parser = new LDRAMParser(System.in);
+    parser.Syntax();
+  }
+
+  public static SimpleNode parseInput(java.io.InputStream in) throws ParseException {
+    LDRAMParser parser = new LDRAMParser(in);
+    return parser.Syntax();
+  }
+}
+
+PARSER_END(LDRAMParser)
+
+/* WHITE SPACE */
+
+SKIP :
+{
+  " "
+| "\t"
+| "\n"
+| "\r"
+| "\f"
+}
+
+/* COMMENTS */
+
+MORE :
+{
+  "//" : IN_SINGLE_LINE_COMMENT
+|
+  "/*" : IN_MULTI_LINE_COMMENT
+}
+
+<IN_SINGLE_LINE_COMMENT>
+SPECIAL_TOKEN :
+{
+  <SINGLE_LINE_COMMENT: "\n" | "\r" | "\r\n" > : DEFAULT
+}
+
+<IN_MULTI_LINE_COMMENT>
+SPECIAL_TOKEN :
+{
+  <MULTI_LINE_COMMENT: "*/" > : DEFAULT
+}
+
+<IN_SINGLE_LINE_COMMENT,IN_MULTI_LINE_COMMENT>
+MORE :
+{
+  < ~[] >
+}
+
+/* Reserved Words*/
+
+TOKEN :
+{
+  < IF : "if">
+| < WHILE : "while">
+| < DO : "do">
+| < RETURN : "return">
+| < ELSE : "else">
+| < FOR : "for">
+| < IN : "in">
+| < NULL : "null">
+| < XOR : "XOR">
+| < AND : "AND">
+| < OR : "OR">
+| < END : "END">
+| < HIDE : "HIDE">
+| < SHOW : "SHOW">
+| < SCALE : "SCALE">
+| < COLOR : "COLOR">
+| < ROTATE : "ROTATE">
+| < REMOVE : "REMOVE">
+| < ABSOLUTE : "ABSOLUTE">
+| < TRANSLATE : "TRANSLATE">
+| < SHIFT : "SHIFT">
+| < TRANSFORM : "TRANSFORM">
+| < ADD : "ADD">
+}
+
+
+TOKEN :
+{
+  < STRING_LITERAL:
+      "\""
+      (   (~["\"","\\","\n","\r"])
+        | ("\\"
+            ( ["n","t","b","r","f","\\","'","\""]
+            | ["0"-"7"] ( ["0"-"7"] )?
+            | ["0"-"3"] ["0"-"7"] ["0"-"7"]
+            )
+          )
+      )*
+      "\""
+  >
+}
+
+TOKEN :
+{
+  < INTEGER_LITERAL:
+        <DECIMAL_LITERAL> (["l","L"])?
+      | <HEX_LITERAL> (["l","L"])?
+      | <OCTAL_LITERAL> (["l","L"])?
+  >
+|
+  < #DECIMAL_LITERAL: ["1"-"9"] (["0"-"9"])* >
+|
+  < #HEX_LITERAL: "0" ["x","X"] (["0"-"9","a"-"f","A"-"F"])+ >
+|
+  < #OCTAL_LITERAL: "0" (["0"-"7"])* >
+|
+  < FLOATING_POINT_LITERAL:
+        (["0"-"9"])+ "." (["0"-"9"])* (<EXPONENT>)? (["f","F","d","D"])?
+      | "." (["0"-"9"])+ (<EXPONENT>)? (["f","F","d","D"])?
+      | (["0"-"9"])+ <EXPONENT> (["f","F","d","D"])?
+      | (["0"-"9"])+ (<EXPONENT>)? ["f","F","d","D"]
+  >
+|
+  < #EXPONENT: ["e","E"] (["+","-"])? (["0"-"9"])+ >
+}
+
+TOKEN :
+{
+  < LANGUAGE_TYPES: <POINT> | <MATRIX> | <NUMBER> | <BOOLEAN> | <OBJECT> | <TRANSFORM_DATA> 
+    | <ROTATION> | <SCALE_TYPE> >
+| < #POINT: "point" >
+| < #MATRIX: "matrix" >
+| < #TRANSFORM_DATA: "t_data" >
+| < #NUMBER: "number" >
+| < #BOOLEAN: "boolean" >
+| < #OBJECT: "object" >
+| < #ROTATION: "rotation" >
+| < #SCALE_TYPE: "scale" >
+}
+
+TOKEN :
+{
+  < IDENTIFIER: ["a"-"z","A"-"Z","_"] ( ["a"-"z","A"-"Z","_","0"-"9"] )* >
+}
+
+
+SimpleNode Syntax() :
+{}
+{
+    Header() TopLevelStatementListPrime() <EOF>
+  { return jjtThis; }
+}
+
+void Header() :
+{}
+{
+    (HeaderStatement() ";" Header())?
+}
+
+void HeaderStatement() :
+{}
+{
+    UseStatement()
+    |
+    SceneStatement()
+}
+
+void UseStatement() :
+{
+Token t;
+}
+{
+    "#USE" t = <STRING_LITERAL>
+  {
+    {
+      jjtThis.getNodeValue().setStringValue(t.image);
+    }
+  }
+}
+
+void SceneStatement() :
+{
+Token t;
+}
+{
+    "#SCENE" t = <STRING_LITERAL>
+  {
+    {
+      jjtThis.getNodeValue().setStringValue(t.image);
+    }
+  }
+}
+
+void TopLevelStatementListPrime() :
+{}
+{
+    (TopLevelStatement() TopLevelStatementListPrime())?
+}
+
+void TopLevelStatement() :
+{}
+{
+    TopLevelStatementList()
+    |
+    ModuleDef()
+    |
+    FunctionDef()
+    |
+    ClassDef()
+    |
+    TopLevelAnimationStatement()
+}
+
+void TopLevelStatementList() :
+{}
+{
+    "{" TopLevelStatementListPrime() "}"
+}
+
+void ModuleDef() :
+{}
+{
+    "@module" Identifier() ModuleStatementList()
+}
+
+void Identifier() :
+{
+Token t;
+}
+{
+    t = <IDENTIFIER>
+  {
+    {
+      jjtThis.getNodeValue().setStringValue(t.image);
+    }
+  }
+}
+
+void ModuleStatementList() :
+{}
+{
+    "{" ModuleStatementListPrime() "}"
+}
+
+void ModuleStatementListPrime() :
+{}
+{
+    (ModuleStatement() ModuleStatementListPrime())?
+}
+
+void ModuleStatement() :
+{}
+{
+    ModuleStatementList()
+    |
+    FunctionDef()
+}
+
+void FunctionDef() :
+{}
+{
+    "@function" Type() Identifier() FormalParameters() FunctionStatementList()
+}
+
+void Type() :
+{
+Token t;
+}
+{
+    t = <LANGUAGE_TYPES>
+  {
+    {
+      jjtThis.getNodeValue().setStringValue(t.image);
+    }
+  }
+}
+
+void FormalParameters() :
+{}
+{
+    "(" FormalParametersPrime() ")"
+}
+
+void FormalParametersPrime() :
+{}
+{
+    (FormalParameter() FormalParametersDoublePrime())?
+}
+
+void FormalParameter() :
+{}
+{
+    Type() Identifier()
+}
+
+void FormalParametersDoublePrime() :
+{}
+{
+    ("," FormalParametersPrime())?
+}
+
+void FunctionStatementList() :
+{}
+{
+    "{" FunctionStatementListPrime() "}"
+}
+
+void FunctionStatementListPrime() :
+{}
+{
+    (FunctionStatement() FunctionStatementListPrime())?
+}
+
+void FunctionStatement() :
+{}
+{
+    FunctionStatementList()
+    |
+    IfStatement()
+    |
+    WhileStatement()
+    |
+    DoStatement()
+    |
+    FunctionStatementPrime() ";"
+}
+
+void IfStatement() :
+{}
+{
+    "if" "(" LogicalOrStatement() ")" FunctionStatementList() ElseStatement()
+}
+
+void LogicalOrStatement() :
+{}
+{
+    LogicalAndStatement() LogicalOrPrime()
+}
+
+void LogicalAndStatement() :
+{}
+{
+    EqualityStatement() LogicalAndPrime()
+}
+
+void EqualityStatement() :
+{}
+{
+    Argument() EqualityPrime()
+}
+
+void Argument() :
+{}
+{
+    NonNumberConstant()
+    |
+    AddExpr()
+    |
+    ArgumentTimeExpr()
+    |
+    FrameExpr()
+}
+
+void NonNumberConstant() :
+{}
+{
+    PointConst()
+    |
+    TransformConst()
+    |
+    RotationConst()
+    |
+    ScaleConst()
+    |
+    NullConst()
+    |
+    StringConst()
+}
+
+void PointConst() :
+{}
+{
+    "!{" AddExpr() "," AddExpr() "," AddExpr() "}"
+}
+
+void AddExpr() :
+{}
+{
+    MultExpr() AddExprPrime()
+}
+
+void MultExpr() :
+{}
+{
+    ExponentExpr() MultExprPrime()
+}
+
+void ExponentExpr() :
+{}
+{
+    Grouping() ExponentExprPrime()
+}
+
+void Grouping() :
+{}
+{
+    "(" AddExpr() ")"
+    |
+    Atomic()
+}
+
+void Atomic() :
+{}
+{
+    NumConst()
+    |
+    IdentifierValue()
+    |
+    FunctionCall()
+}
+
+void NumConst() :
+{}
+{
+    NegativeNumeric()
+    |
+    Numeric()
+}
+
+void NegativeNumeric() :
+{}
+{
+    "-" Numeric()
+}
+
+void Numeric() :
+{
+Token t;
+}
+{
+    t = <INTEGER_LITERAL>
+  {
+    {
+      jjtThis.getNodeValue().setStringValue(t.image);
+    }
+  }
+    |
+    t = <FLOATING_POINT_LITERAL>
+  {
+    {
+      jjtThis.getNodeValue().setStringValue(t.image);
+    }
+  }
+}
+
+void IdentifierValue() :
+{}
+{
+    IdentifierPath() IdentifierValuePrime()
+}
+
+void IdentifierPath() :
+{}
+{
+    Identifier() IdentifierPathPrime()
+}
+
+void IdentifierPathPrime() :
+{}
+{
+    ("::" IdentifierPath())?
+}
+
+void IdentifierValuePrime() :
+{}
+{
+    ("." MethodIdentifier() ArgumentList())?
+}
+
+void MethodIdentifier() :
+{}
+{
+    Identifier() MethodIdentifierPrime()
+}
+
+void MethodIdentifierPrime() :
+{}
+{
+    ("." Identifier())?
+}
+
+void ArgumentList() :
+{}
+{
+    "(" ArgumentListPrime() ")"
+}
+
+void ArgumentListPrime() :
+{}
+{
+    (Argument() ArgumentListDoublePrime())?
+}
+
+void ArgumentListDoublePrime() :
+{}
+{
+    ("," Argument() ArgumentListDoublePrime())?
+}
+
+void FunctionCall() :
+{}
+{
+    "@" MethodIdentifier() ArgumentList()
+}
+
+void ExponentExprPrime() :
+{}
+{
+    (PowerOp() ExponentExpr())?
+}
+
+void PowerOp() :
+{}
+{
+    "^"
+}
+
+void MultExprPrime() :
+{}
+{
+    (Multiplier() MultExpr())?
+}
+
+void Multiplier() :
+{}
+{
+    MultiplyOp()
+    |
+    DivideOp()
+    |
+    ModulusOp()
+}
+
+void MultiplyOp() :
+{}
+{
+    "*"
+}
+
+void DivideOp() :
+{}
+{
+    "/"
+}
+
+void ModulusOp() :
+{}
+{
+    "%"
+}
+
+void AddExprPrime() :
+{}
+{
+    (Adder() AddExpr())?
+}
+
+void Adder() :
+{}
+{
+    AddOp()
+    |
+    SubtractOp()
+}
+
+void AddOp() :
+{}
+{
+    "+"
+}
+
+void SubtractOp() :
+{}
+{
+    "-"
+}
+
+void TransformConst() :
+{}
+{
+    MatrixConst()
+    |
+    TransformDataConst()
+}
+
+void MatrixConst() :
+{}
+{
+    "#{" AddExpr() "," AddExpr() "," AddExpr() "," AddExpr() "," AddExpr() "," AddExpr() "," AddExpr() "," AddExpr() "," AddExpr() "," AddExpr() "," AddExpr() "," AddExpr() "}"
+}
+
+void TransformDataConst() :
+{}
+{
+    "<" Point() "," Rotation() "," Scale() ">"
+}
+
+void Point() :
+{}
+{
+    IdentifierValue()
+    |
+    PointConst()
+}
+
+void Rotation() :
+{}
+{
+    IdentifierValue()
+    |
+    RotationConst()
+}
+
+void RotationConst() :
+{}
+{
+    "@{" AddExpr() "," AddExpr() "," AddExpr() "}"
+}
+
+void Scale() :
+{}
+{
+    IdentifierValue()
+    |
+    ScaleConst()
+}
+
+void ScaleConst() :
+{}
+{
+    "${" AddExpr() "," AddExpr() "," AddExpr() "}"
+}
+
+void NullConst() :
+{}
+{
+    "null"
+}
+
+void StringConst() :
+{
+Token t;
+}
+{
+    t = <STRING_LITERAL>
+  {
+    {
+      jjtThis.getNodeValue().setStringValue(t.image);
+    }
+  }
+}
+
+void ArgumentTimeExpr() :
+{}
+{
+    "&{" AddExpr() TimeExprPrime() "}"
+}
+
+void TimeExprPrime() :
+{}
+{
+    (":" AddExpr() TimeExprDoublePrime())?
+}
+
+void TimeExprDoublePrime() :
+{}
+{
+    (":" AddExpr())?
+}
+
+void FrameExpr() :
+{}
+{
+    "&" AddExpr()
+}
+
+void EqualityPrime() :
+{}
+{
+    (Conditional() EqualityStatement())?
+}
+
+void Conditional() :
+{}
+{
+    LessThanOp()
+    |
+    GreaterThanOp()
+    |
+    LessThanEqualsOp()
+    |
+    GreaterThanEqualsOp()
+    |
+    EqualsOp()
+    |
+    NotEqualsOp()
+}
+
+void LessThanOp() :
+{}
+{
+    "<"
+}
+
+void GreaterThanOp() :
+{}
+{
+    ">"
+}
+
+void LessThanEqualsOp() :
+{}
+{
+    "<="
+}
+
+void GreaterThanEqualsOp() :
+{}
+{
+    ">="
+}
+
+void EqualsOp() :
+{}
+{
+    "=="
+    |
+    "="
+}
+
+void NotEqualsOp() :
+{}
+{
+    "!="
+    |
+    "<>"
+}
+
+void LogicalAndPrime() :
+{}
+{
+    (LogicalAndOp() LogicalAndStatement())?
+}
+
+void LogicalAndOp() :
+{}
+{
+    "AND"
+    |
+    "&&"
+}
+
+void LogicalOrPrime() :
+{}
+{
+    (LogicalOr() LogicalOrStatement())?
+}
+
+void LogicalOr() :
+{}
+{
+    LogicalOrOp()
+    |
+    LogicalXorOp()
+}
+
+void LogicalOrOp() :
+{}
+{
+    "OR"
+    |
+    "||"
+}
+
+void LogicalXorOp() :
+{}
+{
+    "XOR"
+}
+
+void ElseStatement() :
+{}
+{
+    ("else" ElseStatementPrime())?
+}
+
+void ElseStatementPrime() :
+{}
+{
+    IfStatement()
+    |
+    FunctionStatementList()
+}
+
+void WhileStatement() :
+{}
+{
+    "while" "(" LogicalOrStatement() ")" FunctionStatementList()
+}
+
+void DoStatement() :
+{}
+{
+    "do" FunctionStatementList() "while" "(" LogicalOrStatement() ")"
+}
+
+void FunctionStatementPrime() :
+{}
+{
+    AssignmentStatement()
+    |
+    ReturnStatement()
+}
+
+void AssignmentStatement() :
+{}
+{
+    AssignmentWithType()
+    |
+    AssignmentWithoutType()
+}
+
+void AssignmentWithType() :
+{}
+{
+    Type() AssignmentWithoutType()
+}
+
+void AssignmentWithoutType() :
+{}
+{
+    IdentifierPath() "=" Argument()
+}
+
+void ReturnStatement() :
+{}
+{
+    "return" Argument()
+}
+
+void ClassDef() :
+{}
+{
+    "@class" Identifier() ClassStatementList()
+}
+
+void ClassStatementList() :
+{}
+{
+    "{" ClassStatementListPrime() "}"
+}
+
+void ClassStatementListPrime() :
+{}
+{
+    (ClassStatement() ClassStatementListPrime())?
+}
+
+void ClassStatement() :
+{}
+{
+    MemberDef()
+    |
+    MethodDef()
+    |
+    FunctionDef()
+}
+
+void MemberDef() :
+{}
+{
+    "@" Type() Identifier() ";"
+}
+
+void MethodDef() :
+{}
+{
+    "@method" Identifier() FormalParameters() MethodStatementList()
+}
+
+void MethodStatementList() :
+{}
+{
+    "{" MethodStatementListPrime() "}"
+}
+
+void MethodStatementListPrime() :
+{}
+{
+    (MethodStatement() MethodStatementListPrime())?
+}
+
+void MethodStatement() :
+{}
+{
+    MethodStatementList()
+    |
+    AnimationStatement()
+}
+
+void AnimationStatement() :
+{}
+{
+    TimeExpr() AnimationStatementPrime() ";"
+}
+
+void TimeExpr() :
+{}
+{
+    AddExpr() TimeExprPrime()
+    |
+    ArgumentTimeExpr()
+    |
+    FrameExpr()
+}
+
+void AnimationStatementPrime() :
+{}
+{
+    ShiftStatement()
+    |
+    RotateStatement()
+    |
+    ScaleStatement()
+    |
+    TransformStatement()
+    |
+    TranslateStatement()
+    |
+    ShowStatement()
+    |
+    HideStatement()
+    |
+    ColorStatement()
+    |
+    AddStatement()
+    |
+    RemoveStatement()
+    |
+    ObjectCallStatement()
+}
+
+void ShiftStatement() :
+{}
+{
+    "SHIFT" "(" IdentifierPath() "," Point() "," TimeExpr() Absolute() ")"
+}
+
+void Absolute() :
+{}
+{
+    ("," AbsolutePrime())?
+}
+
+void AbsolutePrime() :
+{}
+{
+    "ABSOLUTE"
+}
+
+void RotateStatement() :
+{}
+{
+    "ROTATE" "(" IdentifierPath() "," Rotation() "," TimeExpr() Absolute() ")"
+}
+
+void ScaleStatement() :
+{}
+{
+    "SCALE" "(" IdentifierPath() "," Scale() "," TimeExpr() Absolute() ")"
+}
+
+void TransformStatement() :
+{}
+{
+    "TRANSFORM" "(" IdentifierPath() "," FunctionCall() "," TimeExpr() ")"
+}
+
+void TranslateStatement() :
+{}
+{
+    "TRANSLATE" "(" IdentifierPath() "," TransformData() "," TimeExpr() Absolute() ")"
+}
+
+void TransformData() :
+{}
+{
+    TransformConst()
+    |
+    IdentifierValue()
+}
+
+void ShowStatement() :
+{}
+{
+    "SHOW" "(" IdentifierPath() "," TimeExpr() ")"
+}
+
+void HideStatement() :
+{}
+{
+    "HIDE" "(" IdentifierPath() "," TimeExpr() ")"
+}
+
+void ColorStatement() :
+{}
+{
+    "COLOR" "(" IdentifierPath() "," AddExpr() "," TimeExpr() ")"
+}
+
+void AddStatement() :
+{}
+{
+    "ADD" "(" IdentifierPath() "," IdentifierPath() "," Identifier() ")"
+}
+
+void RemoveStatement() :
+{}
+{
+    "REMOVE" "(" IdentifierPath() "," Identifier() ")"
+}
+
+void ObjectCallStatement() :
+{}
+{
+    IdentifierPath() "." MethodIdentifier() ArgumentList()
+}
+
+void TopLevelAnimationStatement() :
+{}
+{
+    TimeExpr() TopLevelAnimationStatementPrime() ";"
+}
+
+void TopLevelAnimationStatementPrime() :
+{}
+{
+    ShiftStatement()
+    |
+    RotateStatement()
+    |
+    ScaleStatement()
+    |
+    TransformStatement()
+    |
+    TranslateStatement()
+    |
+    ShowStatement()
+    |
+    HideStatement()
+    |
+    ColorStatement()
+    |
+    AddStatement()
+    |
+    RemoveStatement()
+    |
+    ObjectCallStatement()
+    |
+    EndStatement()
+}
+
+void EndStatement() :
+{}
+{
+    "END"
+}

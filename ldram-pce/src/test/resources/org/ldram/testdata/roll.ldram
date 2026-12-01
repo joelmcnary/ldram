@@ -1,0 +1,10 @@
+#SCENE "6356 - Med-Star Rescue Plane.mpd";
+0 SHIFT (CAMERA, !{0, 0, -600}, 0);
+0 ROTATE (plane::prop1, @{0,0,11520}, 8);
+0 ROTATE (plane::prop2, @{0,0,11520}, 8);
+0 ROTATE (plane::prop3, @{0,0,11520}, 8);
+0 ROTATE (plane::prop4, @{0,0,11520}, 8);
+0 ROTATE (plane::prop4, @{0,0,45}, 2);
+2 ROTATE (plane::prop4, @{0,0,-90}, 4);
+6 ROTATE (plane::prop4, @{0,0,45}, 2);
+8 END;

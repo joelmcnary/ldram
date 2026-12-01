@@ -1,0 +1,34 @@
+0 FILE null
+0 LDRAM NAME Background RELATIVE_MATRIX 960.0 540.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 960.0 540.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/BG.png
+0 REM 0 LDRAM NAME Biography
+0 REM 1 0 -310.0 -68.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/biography.png
+0 LDRAM NAME Esoterica RELATIVE_MATRIX 1071.99972 540.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 1071.99972 540.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/esoterica.png
+0 LDRAM NAME Gardens RELATIVE_MATRIX 1400.0 304.0002 0.0 0.0 0.0 1.0 0.0 1.0 0.0 -1.0 0.0 0.0
+1 0 1400.0 304.0002 0.0 0.0 0.0 1.0 0.0 1.0 0.0 -1.0 0.0 0.0 ../testImageRenderOutputToDifferentDirectory-resources/gardens.png
+0 LDRAM NAME History RELATIVE_MATRIX 2107.0 1010.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 2107.0 1010.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/history.png
+0 LDRAM NAME Hobbies RELATIVE_MATRIX 220.0 -384.0 0.0 0.0 0.0 1.0 0.0 1.0 0.0 -1.0 0.0 0.0
+1 0 220.0 -384.0 0.0 0.0 0.0 1.0 0.0 1.0 0.0 -1.0 0.0 0.0 ../testImageRenderOutputToDifferentDirectory-resources/hobbies.png
+0 LDRAM NAME Nature RELATIVE_MATRIX 1637.33328 240.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 1637.33328 240.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/nature.png
+0 LDRAM NAME Photography RELATIVE_MATRIX 205.33296 900.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 205.33296 900.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/photography.png
+0 LDRAM NAME Science RELATIVE_MATRIX 1486.66704 670.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 1486.66704 670.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/science.png
+0 LDRAM NAME Travel RELATIVE_MATRIX 542.0 1566.66648 0.0 0.0 0.0 -1.0 0.0 1.0 0.0 1.0 0.0 0.0
+1 0 542.0 1566.66648 0.0 0.0 0.0 -1.0 0.0 1.0 0.0 1.0 0.0 0.0 ../testImageRenderOutputToDifferentDirectory-resources/travel.png
+0 LDRAM NAME PhotoA RELATIVE_MATRIX 131.3332 293.33324 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 131.3332 293.33324 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/imagea.jpg
+0 LDRAM NAME FrameA RELATIVE_MATRIX 131.3332 293.33324 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 131.3332 293.33324 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/FrameLandscape.png
+0 LDRAM NAME PhotoB RELATIVE_MATRIX 1400.0 -120.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 1400.0 -120.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/imageb.jpg
+0 LDRAM NAME FrameB RELATIVE_MATRIX 1400.0 -120.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 1400.0 -120.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/FrameLandscape.png
+0 LDRAM NAME PhotoC RELATIVE_MATRIX 960.0 1250.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 960.0 1250.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/imagec.jpg
+0 LDRAM NAME FrameC RELATIVE_MATRIX 960.0 1250.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0
+1 0 960.0 1250.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ../testImageRenderOutputToDifferentDirectory-resources/FramePortrait.png
+0 NOFILE

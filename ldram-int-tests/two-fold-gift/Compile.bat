@@ -1,0 +1,1 @@
+java -Dapplication.properties.location=c:/Code/ldram-int-tests/ldram.properties -jar c:/test/LDRAM.jar -i -b c:/Code/ldram-int-tests/two-fold-gift/build -o c:/Code/ldram-int-tests/two-fold-gift/output -m c:/Code/ldram-int-tests/two-fold-gift/TitleSequence.mp4 -a ./main_title.wav -k ./TitleSequence.ldram

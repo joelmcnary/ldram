@@ -1,0 +1,23 @@
+#SCENE "TitleSequence.ldraw";
+
+0 HIDE (TitleCard, 0);
+0 SHIFT (Science, !{-2000, 0, 0}, 15);
+0 SHIFT (Esoterica, !{1200, 0, 0}, 30);
+0 SHIFT (Photography, !{2200, 0, 0}, 30);
+0 SHIFT (Travel, !{0, -2500, 0}, 30);
+0 SHIFT (Nature, !{-2120, 0, 0}, 21);
+0 SHIFT (Gardens, !{0, 1520, 0}, 14);
+0 ROTATE (PhotoA, @{0, 0, 90}, 0);
+0 ROTATE (PhotoB, @{0, 0, 90}, 0);
+0 ROTATE (PhotoC, @{0, 0, 90}, 0);
+0 SHIFT (PhotoA, !{2260, 700, 0}, 21);
+0 SHIFT (FrameA, !{2260, 700, 0}, 21);
+4 SHIFT (PhotoB, !{-1760, 800, 0}, 21);
+4 SHIFT (FrameB, !{-1760, 800, 0}, 21);
+14 SHIFT (PhotoC, !{820, -1520, 0}, 16);
+14 SHIFT (FrameC, !{820, -1520, 0}, 16);
+7 SHIFT (Hobbies, !{0, 2000, 0}, 23);
+14 SHIFT (History, !{-2000, 0, 0}, 16);
+20 SHOW (TitleCard, 0);
+20 SCALE (TitleCard, ${1, 1, 1}, 8, ABSOLUTE);
+30 END;

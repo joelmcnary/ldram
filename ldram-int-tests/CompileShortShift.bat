@@ -1,0 +1,1 @@
+java -Dapplication.properties.location=c:/Code/ldram-int-tests/ldram.properties -jar c:/test/LDRAM.jar -b c:/Code/ldram-int-tests/short-shift/build -o c:/Code/ldram-int-tests/short-shift/output -m c:/Code/ldram-int-tests/short-shift/ShortShift.mp4 -k c:/Code/ldram-int-tests/ShortShift.ldram

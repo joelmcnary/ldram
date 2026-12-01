@@ -1,0 +1,14 @@
+#SCENE "galileo.mpd";
+#USE "falling.ldramod";
+
+0 SHIFT(CAMERA, !{0, -632, -375}, 0, ABSOLUTE);
+0 SHIFT(CAMERA_LOOKAT, !{0, -632, 0}, 0, ABSOLUTE);
+1 SHIFT(CAMERA_LOOKAT, !{0, 0, -96}, 2.5, ABSOLUTE);
+3.5 SHIFT(CAMERA_LOOKAT, !{0, -632, 0}, 2.5, ABSOLUTE);
+6 SHIFT(CAMERA, !{0, -340, -1067}, 2, ABSOLUTE);
+6 SHIFT(CAMERA_LOOKAT, !{0, -340, -50}, 2, ABSOLUTE);
+8 TRANSFORM(feather, @Falling.T_LinearDrop(-8.856), &46);
+8 TRANSFORM(apple, @Falling.T_AcceleratedDrop(-10.928, 263/450), 2);
+10 SHIFT(CAMERA_LOOKAT, !{0, 0, -96}, 1, ABSOLUTE);
+10 SHIFT(CAMERA, !{0, -100, -150}, 1, ABSOLUTE);
+12.5 END;

@@ -1,0 +1,34 @@
+0 LDRAM NAME Background
+1 0 960.0 540.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./BG.png
+0 REM 0 LDRAM NAME Biography
+0 REM 1 0 -310.0 -68.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./biography.png
+0 LDRAM NAME Esoterica
+1 0 960.0 540.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./esoterica.png
+0 LDRAM NAME Gardens
+1 0 1400.0 0.0 0.0 0.0 0.0 1.0 0.0 1.0 0.0 -1.0 0.0 0.0 ./gardens.png
+0 LDRAM NAME History
+1 0 2107.0 1010.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./history.png
+0 LDRAM NAME Hobbies
+1 0 220.0 -384.0 0.0 0.0 0.0 1.0 0.0 1.0 0.0 -1.0 0.0 0.0 ./hobbies.png
+0 LDRAM NAME Nature
+1 0 1920.0 240.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./nature.png
+0 LDRAM NAME Photography
+1 0 0.0 900.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./photography.png
+0 LDRAM NAME Science
+1 0 1860.0 670.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./science.png
+0 LDRAM NAME Travel
+1 0 542.0 1800.0 0.0 0.0 0.0 -1.0 0.0 1.0 0.0 1.0 0.0 0.0 ./travel.png
+0 LDRAM NAME PhotoA
+1 0 -170.0 200.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./imagea.jpg
+0 LDRAM NAME FrameA
+1 0 -170.0 200.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./FrameLandscape.png
+0 LDRAM NAME PhotoB
+1 0 1400.0 -120.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./imageb.jpg
+0 LDRAM NAME FrameB
+1 0 1400.0 -120.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./FrameLandscape.png
+0 LDRAM NAME PhotoC
+1 0 960.0 1250.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./imagec.jpg
+0 LDRAM NAME FrameC
+1 0 960.0 1250.0 0.0 1.0 0.0 0.0 0.0 1.0 0.0 0.0 0.0 1.0 ./FramePortrait.png
+0 LDRAM NAME TitleCard
+1 0 960.0 540.0 0.0 0.01 0.0 0.0 0.0 0.01 0.0 0.0 0.0 0.01 ./titlecard.png

@@ -1,0 +1,1 @@
+java -Dapplication.properties.location=c:/Code/ldram-int-tests/ldram.properties -jar c:/test/LDRAM.jar -b N:/ldram-pv/ldram-pv-claim/data -o N:/ldram-pv/ldram-pv-claim/output -m N:/ldram-pv/ldram-pv-claim/movie/AddRemove.mp4 -k  -rr N:/ldram-pv/ldram-pv-claim/monitor c:/Code/ldram-int-tests/AddRemove.ldram

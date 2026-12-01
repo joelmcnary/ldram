@@ -1,0 +1,9 @@
+#SCENE "twobricks.mpd";
+
+2 SHIFT (brick2, !{0, -80, 0}, 2);
+4 SHIFT (brick2, !{-80, 0, 0}, 2);
+4 ROTATE (brick2, @{0, -270, 0}, 2);
+4 SCALE(brick2, ${2, 2, 2}, 1);
+5 SCALE(brick2, ${.5, .5, .5}, 1);
+6 SHIFT (brick2, !{0, 56, 0}, 2);
+8 END;

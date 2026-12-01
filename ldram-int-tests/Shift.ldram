@@ -1,0 +1,6 @@
+#SCENE "twobricks.mpd";
+
+2 SHIFT (brick2, !{0, -40, 0}, 2);
+4 SHIFT (brick2, !{-80, 0, 0}, 2);
+6 SHIFT (brick2, !{0, 16, 0}, 2);
+8 END;

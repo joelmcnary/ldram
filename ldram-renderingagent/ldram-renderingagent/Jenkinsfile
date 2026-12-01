@@ -1,0 +1,63 @@
+def mvn(String cmd) {
+  sh "mvn ${cmd} -s jenkins-settings.xml"
+}
+
+pipeline {
+  agent {
+    kubernetes {
+      label 'ldram-renderingagent'  // all your pods will be named with this prefix, followed by a unique id
+      idleMinutes 5  // how long the pod will live after no jobs have run on it
+      yamlFile 'build-pod.yaml'  // path to the pod definition relative to the root of our project 
+      defaultContainer 'maven'  // define a default container if more than a few stages use it, will default to jnlp container
+    }
+  }
+  environment {
+        NEXUS_VERSION = "nexus3"
+        NEXUS_PROTOCOL = "http"
+        NEXUS_URL = "nexus.local"
+        NEXUS_REPOSITORY = "/local/maven-releases"
+        NEXUS_CREDENTIAL_ID = "nexus-user-credentials"
+  }
+  stages {
+    stage('Build') {
+      steps {
+        mvn 'clean package'
+      }
+    }
+    stage("Publish to Nexus Repository Manager") {
+      steps {
+        script {
+          pom = readMavenPom file: "pom.xml";
+          filesByGlob = findFiles(glob: "target/*.${pom.packaging}");
+          echo "${filesByGlob[0].name} ${filesByGlob[0].path} ${filesByGlob[0].directory} ${filesByGlob[0].length} ${filesByGlob[0].lastModified}"
+          artifactPath = filesByGlob[0].path;
+          artifactExists = fileExists artifactPath;
+          if(artifactExists) {
+            echo "*** File: ${artifactPath}, group: ${pom.groupId}, packaging: ${pom.packaging}, version ${pom.version}";
+            nexusArtifactUploader(
+                nexusVersion: NEXUS_VERSION,
+                protocol: NEXUS_PROTOCOL,
+                nexusUrl: NEXUS_URL,
+                groupId: pom.groupId,
+                version: pom.version,
+                repository: NEXUS_REPOSITORY,
+                credentialsId: NEXUS_CREDENTIAL_ID,
+                artifacts: [
+                    [artifactId: pom.artifactId,
+                    classifier: '',
+                    file: artifactPath,
+                    type: pom.packaging],
+                    [artifactId: pom.artifactId,
+                    classifier: '',
+                    file: "pom.xml",
+                    type: "pom"]
+                ]
+            );
+          } else {
+              error "*** File: ${artifactPath}, could not be found";
+          }
+        }
+      }
+    }
+  }
+}

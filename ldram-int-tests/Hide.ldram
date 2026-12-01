@@ -1,0 +1,9 @@
+#SCENE "TsHouse.mpd";
+#USE "TestClass.ldram";
+
+0 SHIFT (CAMERA, !{-930,-264,60}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{-500,-264,60}, &1, ABSOLUTE);
+.03 FirstFloor::SouthWall::SideDoor.closeDoor(2);
+1 HIDE (Sun, &1);
+2 SHOW (Sun, &1);
+3 END;

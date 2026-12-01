@@ -1,0 +1,1251 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Project projectName="LDRAM Desktop" useGlobalAdminData="true">
+    <ProjectFileLocation>C:\test\race-output</ProjectFileLocation>
+    <Module isLibraryModule="false" isPersisted="false" moduleName="Options">
+        <AttributeInstance attributeDefinitionCode="module.id" attributeType="text" isMultiValued="false">
+            <AttributeValue>
+                <ValueString>desktop</ValueString>
+            </AttributeValue>
+        </AttributeInstance>
+        <AttributeInstance attributeDefinitionCode="java.pojo.packagename" attributeType="text" isMultiValued="false">
+            <AttributeValue>
+                <ValueString>org.ldram.desktop</ValueString>
+            </AttributeValue>
+        </AttributeInstance>
+        <AttributeInstance attributeDefinitionCode="ui.util.packagename" attributeType="text" isMultiValued="false">
+            <AttributeValue>
+                <ValueString>org.ldram.desktop.ui.util</ValueString>
+            </AttributeValue>
+        </AttributeInstance>
+        <AttributeInstance attributeDefinitionCode="ui.datapanel.packagename" attributeType="text" isMultiValued="false">
+            <AttributeValue>
+                <ValueString>org.ldram.desktop.ui.datapanel</ValueString>
+            </AttributeValue>
+        </AttributeInstance>
+        <AttributeInstance attributeDefinitionCode="ui.main.packagename" attributeType="text" isMultiValued="false">
+            <AttributeValue>
+                <ValueString>org.ldram.desktop.ui</ValueString>
+            </AttributeValue>
+        </AttributeInstance>
+        <AttributeInstance attributeDefinitionCode="ui.navigationtreeutil.packagename" attributeType="text" isMultiValued="false">
+            <AttributeValue>
+                <ValueString>org.ldram.desktop.ui.datapanel</ValueString>
+            </AttributeValue>
+        </AttributeInstance>
+        <AttributeInstance attributeDefinitionCode="java.dao.packagename" attributeType="text" isMultiValued="false">
+            <AttributeValue>
+                <ValueString>org.ldram.bob</ValueString>
+            </AttributeValue>
+        </AttributeInstance>
+        <LogicalEntity entityId="IDLE1" entityName="LDRAM Parameters">
+            <Property dataType="java.io.File" isNullable="false" isPrimaryKey="false" propertyId="IDP10" propertyName="Script">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.customcontroltype" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>org.ldram.desktop.ui.control.FileBrowser</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>IO Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="ui.controltype" attributeType="property" isMultiValued="false" propertyCode="_controltype">
+                    <AttributeValue>
+                        <ValueString>CUSTOM</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="java.io.File" isNullable="false" isPrimaryKey="false" propertyId="IDP9" propertyName="Audio Track">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.customcontroltype" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>org.ldram.desktop.ui.control.FileBrowser</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>IO Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="ui.controltype" attributeType="property" isMultiValued="false" propertyCode="_controltype">
+                    <AttributeValue>
+                        <ValueString>CUSTOM</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="java.io.File" isNullable="false" isPrimaryKey="false" propertyId="IDP2" propertyName="Movie File">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.customcontroltype" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>org.ldram.desktop.ui.control.FileBrowser</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>IO Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="ui.controltype" attributeType="property" isMultiValued="false" propertyCode="_controltype">
+                    <AttributeValue>
+                        <ValueString>CUSTOM</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="boolean" isNullable="false" isPrimaryKey="false" propertyId="IDP7" propertyName="Image Mode">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>IO Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.pojo.getmethodname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>isImageMode</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="java.io.File" isNullable="false" isPrimaryKey="false" propertyId="IDP12" propertyName="LDRAM Frame Directory">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.customcontroltype" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>org.ldram.desktop.ui.control.DirectoryBrowser</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Intermediate Files</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.pojo.setmethodname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>setLDRAMFrameDirectory</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.pojo.getmethodname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>getLDRAMFrameDirectory</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="ui.controltype" attributeType="property" isMultiValued="false" propertyCode="_controltype">
+                    <AttributeValue>
+                        <ValueString>CUSTOM</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="java.io.File" isNullable="false" isPrimaryKey="false" propertyId="IDP1" propertyName="Rendered Frame Directory">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.customcontroltype" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>org.ldram.desktop.ui.control.DirectoryBrowser</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Intermediate Files</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="ui.controltype" attributeType="property" isMultiValued="false" propertyCode="_controltype">
+                    <AttributeValue>
+                        <ValueString>CUSTOM</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="boolean" isNullable="false" isPrimaryKey="false" propertyId="IDP5" propertyName="Keep Intermediate">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Intermediate Files</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.pojo.getmethodname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>isKeepIntermediate</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="java.io.File" isNullable="false" isPrimaryKey="false" propertyId="IDP13" propertyName="Remote Renderer Monitor Location">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.customcontroltype" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>org.ldram.desktop.ui.control.DirectoryBrowser</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Intermediate Files</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="ui.controltype" attributeType="property" isMultiValued="false" propertyCode="_controltype">
+                    <AttributeValue>
+                        <ValueString>CUSTOM</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="boolean" isNullable="false" isPrimaryKey="false" propertyId="IDP8" propertyName="Remote Render">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Intermediate Files</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.pojo.getmethodname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>isRemoteRender</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="java.lang.Long" isNullable="true" isPrimaryKey="false" propertyId="IDP3" propertyName="Start Render Frame">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Movie Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="java.lang.Long" isNullable="true" isPrimaryKey="false" propertyId="IDP4" propertyName="End Render Frame">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Movie Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="java.lang.Long" isNullable="true" isPrimaryKey="false" propertyId="IDP6" propertyName="Skip Frames">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Movie Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="decimal" isNullable="false" isPrimaryKey="false" propertyId="IDP11" propertyName="Frames Per Second">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Movie Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="integer" isNullable="false" isPrimaryKey="false" propertyId="IDP15" propertyName="Image Width">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Movie Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="integer" isNullable="false" isPrimaryKey="false" propertyId="IDP16" propertyName="Image Height">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Movie Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="string" isNullable="false" isPrimaryKey="false" propertyId="IDP17" propertyName="Floor Type">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Movie Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="string" isNullable="false" isPrimaryKey="false" propertyId="IDP18" propertyName="Seam Width">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Movie Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="string" isNullable="false" isPrimaryKey="false" propertyId="IDP19" propertyName="Quality">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Movie Control</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <Property dataType="string" isNullable="false" isPrimaryKey="false" propertyId="IDP14" propertyName="Output">
+                <PropertyType>Scalar</PropertyType>
+                <IsCalculated>false</IsCalculated>
+                <IsCached>false</IsCached>
+                <AttributeInstance attributeDefinitionCode="java.ui.tabname" attributeType="text" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>Process Log</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.pojo.exclude" attributeType="boolean" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>true</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="ui.controltype" attributeType="property" isMultiValued="false" propertyCode="_controltype">
+                    <AttributeValue>
+                        <ValueString>TEXTAREA</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+                <AttributeInstance attributeDefinitionCode="java.ui.includelabel" attributeType="boolean" isMultiValued="false">
+                    <AttributeValue>
+                        <ValueString>false</ValueString>
+                    </AttributeValue>
+                </AttributeInstance>
+            </Property>
+            <AttributeInstance attributeDefinitionCode="ui.tree.packagename" attributeType="text" isMultiValued="false">
+                <AttributeValue>
+                    <ValueString>org.ldram.desktop.ui</ValueString>
+                </AttributeValue>
+            </AttributeInstance>
+            <AttributeInstance attributeDefinitionCode="java.pojo.classname" attributeType="text" isMultiValued="false">
+                <AttributeValue>
+                    <ValueString>LDRAMParameters</ValueString>
+                </AttributeValue>
+            </AttributeInstance>
+            <AttributeInstance attributeDefinitionCode="ui.datapanel.packagename" attributeType="text" isMultiValued="false">
+                <AttributeValue>
+                    <ValueString>org.ldram.desktop.ui</ValueString>
+                </AttributeValue>
+            </AttributeInstance>
+        </LogicalEntity>
+    </Module>
+    <AdministrativeData>
+        <DomainProperty isSystemProperty="false" propertyCode="_controltype" propertyName="Control Type">
+            <Description><![CDATA[The type of control to use in a UI.]]></Description>
+            <DomainOption isDefault="false" optionCode="TEXT" optionName="Text Field"/>
+            <DomainOption isDefault="false" optionCode="TEXTAREA" optionName="Large Text Area"/>
+            <DomainOption isDefault="false" optionCode="CHECKBOX" optionName="Checkbox"/>
+            <DomainOption isDefault="false" optionCode="PASSWORD" optionName="Password"/>
+            <DomainOption isDefault="false" optionCode="CUSTOM" optionName="Custom"/>
+        </DomainProperty>
+        <DomainProperty isSystemProperty="true" propertyCode="_generatorport" propertyName="Code Generation Port Class Name">
+            <Description><![CDATA[Defines the class used to control code generation.]]></Description>
+            <DomainOption isDefault="false" optionCode="java.template.port" optionName="Java Template Port">
+                <SupportingClassName>org.coolskill.race.process.codegeneration.template.JavaGenerationPort</SupportingClassName>
+            </DomainOption>
+        </DomainProperty>
+        <DomainProperty isSystemProperty="false" propertyCode="_gridbagposition" propertyName="Gridbag Position">
+            <Description><![CDATA[Defines the position within a cell in a layout that a component should occupy.]]></Description>
+            <DomainOption isDefault="true" optionCode="CENTER" optionName="Center"/>
+            <DomainOption isDefault="false" optionCode="PAGE_START" optionName="Page Start"/>
+            <DomainOption isDefault="false" optionCode="PAGE_END" optionName="Page End"/>
+            <DomainOption isDefault="false" optionCode="FIRST_LINE_START" optionName="First Line Start"/>
+            <DomainOption isDefault="false" optionCode="FIRST_LINE_END" optionName="First Line End"/>
+            <DomainOption isDefault="false" optionCode="LINE_START" optionName="Line Start"/>
+            <DomainOption isDefault="false" optionCode="LINE_END" optionName="Line End"/>
+            <DomainOption isDefault="false" optionCode="LAST_LINE_START" optionName="Last Line Start"/>
+            <DomainOption isDefault="false" optionCode="LAST_LINE_END" optionName="Last Line End"/>
+        </DomainProperty>
+        <DomainProperty isSystemProperty="false" propertyCode="_controlfill" propertyName="Control Fill">
+            <Description><![CDATA[How a control should fill its parent cell in a layout]]></Description>
+            <DomainOption isDefault="false" optionCode="NONE" optionName="None"/>
+            <DomainOption isDefault="false" optionCode="BOTH" optionName="Both"/>
+            <DomainOption isDefault="false" optionCode="HORIZONTAL" optionName="Horizontal"/>
+            <DomainOption isDefault="false" optionCode="VERTICAL" optionName="Vertical"/>
+        </DomainProperty>
+        <DomainProperty isSystemProperty="true" propertyCode="_generatortype" propertyName="Generator Type">
+            <Description><![CDATA[Defines the type of output produced by this Code Generator.]]></Description>
+            <DomainOption isDefault="false" optionCode="code" optionName="Code">
+                <RelatedData>/image/race/code.gif</RelatedData>
+                <Description><![CDATA[Outputs general-use, language-specific code]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="storage" optionName="Data Storage Definition">
+                <RelatedData>/image/race/database.gif</RelatedData>
+                <Description><![CDATA[Ouputs scripts defining a schema for persistant storage (typically SQL DDL or XML DTD/Schema).]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="ui" optionName="UI">
+                <RelatedData>/image/race/mainwindow.gif</RelatedData>
+                <Description><![CDATA[Outputs code specific to the presentation-layer (HTML, JSP, Java Swing classes, etc.).]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="metadata" optionName="Metadata">
+                <RelatedData>/image/race/xml.gif</RelatedData>
+                <Description><![CDATA[Outputs code describing this entity.  Typically, this is in the form of an xml file.  Often used for ORM mapping tools.]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="script" optionName="Script">
+                <RelatedData>/image/Script16.gif</RelatedData>
+                <Description><![CDATA[Outputs a script that is to be executed.  Used in conjunction with an output type of "Custom."]]></Description>
+            </DomainOption>
+        </DomainProperty>
+        <DomainProperty isSystemProperty="true" propertyCode="_moduleformat" propertyName="Physical Format">
+            <Description><![CDATA[Defines the format of the physical name for entities/properties within a Module.  Formats should follow the pattern [xX][xX]?[-_ n][xX]?[xX]? Blank (default) is the same as X_. The first X indicates whether the physical name starts with a capital letter; the second indicates the capitalization for the rest of the word; if not present, the rest of the wors will follow the capitalization of the first letter.  The separators indicate how to treat word breaks, with the letter "n" standing in for no break at all.  The second group of Xs indicate the capitalization pattern of the subsequent words in the name; if not present, they will be treated the same as the first X group.  Thus default database pattern (All caps, words separated by underscores) should be X_; Camel-case would be xnXx.]]></Description>
+            <DomainOption isDefault="false" optionCode="X_" optionName="Upper Snake Case">
+                <Description><![CDATA[Produces an all-caps output, separated by underscores.]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="x_" optionName="Lower Snake Case">
+                <Description><![CDATA[Produces an all-lower-case output, separated by underscores.]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="XxnXx" optionName="Upper Camel Case">
+                <Description><![CDATA[Produces output where the first letter of each word is capitalized.  No separation between words.]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="xnXx" optionName="Lower Camel Case">
+                <Description><![CDATA[Produces output where the first letter of each word is capitalized,except for the first word which is not capitalized.  No separation between words.]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="x-" optionName="XML">
+                <Description><![CDATA[produces an all-lowercase output, separated by a hyphen.]]></Description>
+            </DomainOption>
+        </DomainProperty>
+        <DomainProperty isSystemProperty="true" propertyCode="_attributetabname" propertyName="Attribute Tab Name">
+            <Description><![CDATA[Defines the tab on which this attribute group will appear.]]></Description>
+        </DomainProperty>
+        <DomainProperty isSystemProperty="true" propertyCode="_datatype" propertyName="Data Type">
+            <Description><![CDATA[Defines the type of properties.]]></Description>
+            <DomainOption isDefault="false" optionCode="string" optionName="String">
+                <Description><![CDATA[Language-independant String]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="decimal" optionName="Decimal">
+                <Description><![CDATA[Language-independent decimal (integer + fraction)]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="integer" optionName="Integer">
+                <Description><![CDATA[Language-independent integer]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="date" optionName="Date">
+                <Description><![CDATA[Language-independent date (without a time component)]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="datetime" optionName="DateTime">
+                <Description><![CDATA[Language-independent date with time component]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="time" optionName="Time">
+                <Description><![CDATA[Language-independent time (without a date component)]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="boolean" optionName="Boolean">
+                <Description><![CDATA[Language-independent boolean (true|false)]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="long" optionName="Long">
+                <Description><![CDATA[Language-independent large integer]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="entity" optionName="Entity">
+                <Description><![CDATA[Another entity defined within the project.]]></Description>
+            </DomainOption>
+        </DomainProperty>
+        <DomainProperty isSystemProperty="true" propertyCode="_relationshiptype" propertyName="Relationship Type">
+            <Description><![CDATA[Defines the type of a Relationship.]]></Description>
+            <DomainOption isDefault="false" optionCode="norelation" optionName="No Relation">
+                <Description><![CDATA[No Relation between entities]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="owns" optionName="Owns">
+                <Description><![CDATA[The Primary Entity owns the related entity; when the primary object is deleted, all related objects are deleted.]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="referenced" optionName="Referenced">
+                <Description><![CDATA[The Primary Entity references the related entity.  When the primary object is deleted, related objects are not deleted.]]></Description>
+            </DomainOption>
+        </DomainProperty>
+        <DomainProperty isSystemProperty="true" propertyCode="_relationshipplurality" propertyName="Relationship Plurality">
+            <Description><![CDATA[Defines the plurality of a Relationship.]]></Description>
+            <DomainOption isDefault="false" optionCode="1:1" optionName="One-to-one">
+                <Description><![CDATA[A one to one relationship exists between primary and related entities.]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="1:m" optionName="One-to-many">
+                <Description><![CDATA[A one to one many relationship exists between primary and related entities.]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="m:1" optionName="Many-to-one">
+                <Description><![CDATA[A many to one relationship exists between primary and related entities.]]></Description>
+            </DomainOption>
+            <DomainOption isDefault="false" optionCode="m:m" optionName="Many-to-many">
+                <Description><![CDATA[A many to many relationship exists between primary and related entities.]]></Description>
+            </DomainOption>
+        </DomainProperty>
+        <CodeGenerator generatorCode="java.pojo" generatorName="Java POJO" generatorType="code">
+            <GeneratorClassName>java.template.port</GeneratorClassName>
+            <OutputFolder>src/java</OutputFolder>
+            <SupportedObjectType objectType="Entity"/>
+            <Icon>/image/Java16.gif</Icon>
+            <MenuText>Java-&gt;POJO</MenuText>
+            <OrderNumber>1</OrderNumber>
+            <SupportedOutputType>Single File</SupportedOutputType>
+            <SupportedOutputType>Individual Files</SupportedOutputType>
+            <SupportedOutputType>Output Panel</SupportedOutputType>
+            <CodeTemplate templateName="Entity POJO">
+                <TemplateResourceName>java/pojo/code/JavaPOJO.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}.java</FileNamePattern>
+                <FilePathPattern>$util.getAttributeValue("java.pojo.packagename", $entity)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.abstract"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.parentclassname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.defaultvalue"/>
+        </CodeGenerator>
+        <CodeGenerator generatorCode="java.dao.mapresultquery" generatorName="Map Result Query" generatorType="code">
+            <GeneratorClassName>java.template.port</GeneratorClassName>
+            <OutputFolder>src/java</OutputFolder>
+            <SupportedObjectType objectType="Entity"/>
+            <Icon>/image/Java16.gif</Icon>
+            <MenuText>Java-&gt;Map Result Query</MenuText>
+            <OrderNumber>2</OrderNumber>
+            <SupportedOutputType>Single File</SupportedOutputType>
+            <SupportedOutputType>Individual Files</SupportedOutputType>
+            <SupportedOutputType>Output Panel</SupportedOutputType>
+            <CodeTemplate templateName="Entity MapResultQuery">
+                <TemplateResourceName>java/dao/MapResultQuery.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}MapResultQuery.java</FileNamePattern>
+                <FilePathPattern>$util.getAttributeValue("java.dao.packagename", $entity)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <AttributeDefinitionReference attributeDefinitionCode="java.dao.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="storage.physicalname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.variablename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.dao.runquerymethodname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.dao.query.buildinmethod"/>
+            <AttributeDefinitionReference attributeDefinitionCode="storage.longtext"/>
+            <Description><![CDATA[Used to create a DAO class designed to execute one or more queries (based on the selectors in the entity) and return the result of those queries as a list of Map objects, where each Map in the list corresponds to a row in the result set.  Each key/value entry in the map corresponds to the Column Name / Value read from the result set for that row.]]></Description>
+        </CodeGenerator>
+        <CodeGenerator generatorCode="xml.persistence" generatorName="XML Persistence" generatorType="code">
+            <GeneratorClassName>org.coolskill.race.process.codegeneration.template.JavaXMLPersistenceGenerationPort</GeneratorClassName>
+            <OutputFolder>src/java</OutputFolder>
+            <SupportedObjectType objectType="Entity"/>
+            <Icon>/image/Java16.gif</Icon>
+            <MenuText>Java-&gt;XML Persistence</MenuText>
+            <OrderNumber>2</OrderNumber>
+            <SupportedOutputType>Single File</SupportedOutputType>
+            <SupportedOutputType>Output Panel</SupportedOutputType>
+            <SupportedOutputType>Individual Files</SupportedOutputType>
+            <CodeTemplate templateName="Entity Persistence">
+                <TemplateResourceName>java/xml/XMLPersister.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}XMLPersister.java</FileNamePattern>
+                <FilePathPattern>$util.getAttributeValue("java.xmlreader.packagename", $entity)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+        </CodeGenerator>
+        <CodeGenerator generatorCode="java.navigation.tree" generatorName="Java Navigation Tree" generatorType="ui">
+            <GeneratorClassName>org.coolskill.race.process.codegeneration.template.TreeGenerationPort</GeneratorClassName>
+            <OutputFolder>src/java</OutputFolder>
+            <SupportedObjectType objectType="Entity"/>
+            <Icon>/image/Java16.gif</Icon>
+            <MenuText>Java-&gt;Navigation Tree</MenuText>
+            <OrderNumber>1</OrderNumber>
+            <SupportedOutputType>Single File</SupportedOutputType>
+            <CodeTemplate templateName="Tree Node Data Interface">
+                <TemplateResourceName>java/ui/navigationtree/ITreeNodeData.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>TreeNodeData.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.navigationtreeutil.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="On Delete Action">
+                <TemplateResourceName>java/ui/navigationtree/OnDeleteAction.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>OnDeleteAction.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.navigationtreeutil.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="JFrameProvider">
+                <TemplateResourceName>java/ui/JFrameProvider.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>JFrameProvider.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Abstract Tree Node Data">
+                <TemplateResourceName>java/ui/navigationtree/AbstractTreeNodeData.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>AbstractTreeNodeData.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.navigationtreeutil.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Icon Factory">
+                <TemplateResourceName>java/ui/IconFactory.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>IconFactory.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Reorder Nodes Dialog">
+                <TemplateResourceName>java/ui/navigationtree/ReorderNodesDialog.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>ReorderNodesDialog.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.navigationtreeutil.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Reorder Nodes Tree Node">
+                <TemplateResourceName>java/ui/navigationtree/ReorderNodesTreeNode.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>ReorderNodesTreeNode.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.navigationtreeutil.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Tree Node Delegate">
+                <TemplateResourceName>java/ui/navigationtree/TreeNodeDelegate.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>TreeNodeDelegate.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.navigationtreeutil.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Data Panel Interface">
+                <TemplateResourceName>java/ui/IDataPanel.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>DataPanel.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Vertical Scroll Only Panel">
+                <TemplateResourceName>java/ui/VerticalScrollOnlyPanel.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>VerticalScrollOnlyPanel.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Navigation Tree">
+                <TemplateResourceName>java/ui/navigationtree/NavigationTree.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}TreePane.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.main.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Tree Model">
+                <TemplateResourceName>java/ui/navigationtree/TreeModel.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}TreeModel.java</FileNamePattern>
+                <FilePathPattern>${port.getAttribute("ui.main.packagename", $entity, $data)}.treemodel</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Tree Node Data">
+                <TemplateResourceName>java/ui/navigationtree/TreeNodeData.vm</TemplateResourceName>
+                <TemplateObjectType>SubPanel</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}TreeNodeData.java</FileNamePattern>
+                <FilePathPattern>${port.getAttribute("ui.main.packagename", $entity, $data)}.treemodel</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Data Panel">
+                <TemplateResourceName>java/ui/DataPanel.vm</TemplateResourceName>
+                <TemplateObjectType>SubPanel</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}Panel.java</FileNamePattern>
+                <FilePathPattern>${port.getAttribute("ui.main.packagename", $entity, $data)}.datapanel</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Application Data">
+                <TemplateResourceName>java/ui/ApplicationData.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>ApplicationData.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Application Sizer">
+                <TemplateResourceName>java/ui/ApplicationSizer.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>ApplicationSizer.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="File Preferences Factory">
+                <TemplateResourceName>java/ui/FilePreferencesFactory.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>FilePreferencesFactory.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("application.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="File Preferences">
+                <TemplateResourceName>java/ui/FilePreferences.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>FilePreferences.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("application.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+        </CodeGenerator>
+        <CodeGenerator generatorCode="java.data.panel" generatorName="Java Data Panel" generatorType="ui">
+            <GeneratorClassName>org.coolskill.race.process.codegeneration.template.TreeGenerationPort</GeneratorClassName>
+            <OutputFolder>src/java</OutputFolder>
+            <SupportedObjectType objectType="Entity"/>
+            <Icon>/image/Java16.gif</Icon>
+            <MenuText>Java-&gt;Data Panel</MenuText>
+            <OrderNumber>2</OrderNumber>
+            <SupportedOutputType>Single File</SupportedOutputType>
+            <SupportedOutputType>Individual Files</SupportedOutputType>
+            <CodeTemplate templateName="Data Panel Interface">
+                <TemplateResourceName>java/ui/IDataPanel.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>DataPanel.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("ui.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="Data Panel">
+                <TemplateResourceName>java/ui/DataPanel.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}Panel.java</FileNamePattern>
+                <FilePathPattern>${port.getAttribute("ui.main.packagename", $entity, $data)}.datapanel</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+        </CodeGenerator>
+        <CodeGenerator generatorCode="jasper.reports.template" generatorName="Jasper Reports Template" generatorType="ui">
+            <GeneratorClassName>java.template.port</GeneratorClassName>
+            <OutputFolder>src/reports</OutputFolder>
+            <SupportedObjectType objectType="Entity"/>
+            <Icon>/image/Java16.gif</Icon>
+            <MenuText>Reports-&gt;Jasper</MenuText>
+            <OrderNumber>3</OrderNumber>
+            <SupportedOutputType>Single File</SupportedOutputType>
+            <SupportedOutputType>Individual Files</SupportedOutputType>
+            <SupportedOutputType>Output Panel</SupportedOutputType>
+            <CodeTemplate templateName="Report Template">
+                <TemplateResourceName>reports/jasper/JasperReportTemplate.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}Report.jrxml</FileNamePattern>
+                <FilePathPattern>${port.getAttribute("jasper.reports.packagename", $entity, $data)}</FilePathPattern>
+                <CommentLineStart>&lt;!--</CommentLineStart>
+                <CommentLineEnd>--&gt;</CommentLineEnd>
+            </CodeTemplate>
+            <Description><![CDATA[Produces a Jasper Report Template]]></Description>
+        </CodeGenerator>
+        <CodeGenerator generatorCode="jasper.reports.datasource" generatorName="Jasper Reports Datasource" generatorType="code">
+            <GeneratorClassName>java.template.port</GeneratorClassName>
+            <OutputFolder>src/java</OutputFolder>
+            <SupportedObjectType objectType="Entity"/>
+            <Icon>/image/Java16.gif</Icon>
+            <MenuText>Reports-&gt;Jasper Datasource</MenuText>
+            <OrderNumber>4</OrderNumber>
+            <SupportedOutputType>Single File</SupportedOutputType>
+            <SupportedOutputType>Individual Files</SupportedOutputType>
+            <SupportedOutputType>Output Panel</SupportedOutputType>
+            <CodeTemplate templateName="Data Source Provider">
+                <TemplateResourceName>reports/jasper/DataSourceProvider.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>${port.getClassName($entity, $data)}DataSourceProvider.java</FileNamePattern>
+                <FilePathPattern>${port.getAttribute("jasper.reports.packagename", $entity, $data)}</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+            <CodeTemplate templateName="MapDataSource">
+                <TemplateResourceName>reports/jasper/MapDataSource.vm</TemplateResourceName>
+                <TemplateObjectType>Entity</TemplateObjectType>
+                <FileNamePattern>MapDataSource.java</FileNamePattern>
+                <FilePathPattern>$port.getAttribute("application.util.packagename", $entity, $data)</FilePathPattern>
+                <CommentLineStart>//</CommentLineStart>
+            </CodeTemplate>
+        </CodeGenerator>
+        <CodeGenerator generatorCode="zip.test" generatorName="ZIP Test" generatorType="code">
+            <GeneratorClassName>org.coolskill.race.process.codegeneration.template.ZipPackagePort</GeneratorClassName>
+            <SupportedObjectType objectType="Project"/>
+            <SupportedObjectType objectType="Module"/>
+            <Icon>/image/Java16.gif</Icon>
+            <MenuText>ZIPTest</MenuText>
+            <OrderNumber>365</OrderNumber>
+            <SupportedOutputType>Single File</SupportedOutputType>
+            <CodeTemplate templateName="ZIP File">
+                <TemplateResourceName>file://c:\test\race-output\TestZip.zip</TemplateResourceName>
+                <TemplateObjectType>Module</TemplateObjectType>
+            </CodeTemplate>
+        </CodeGenerator>
+        <AttributeGroup groupCode="java.ui.property.layout" groupName="Java UI - GridBag" uiTabName="UI">
+            <GroupDisplayName>Layout</GroupDisplayName>
+            <ObjectTypeMapping objectType="Property"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.x"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.y"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.hspan"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.vspan"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.hweight"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.vweight"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.anchor"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.fill"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.swing.position.insets.top"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.swing.position.insets.left"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.swing.position.insets.bottom"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.swing.position.insets.right"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.hpad"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.position.vpad"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="java.ui,.property" groupName="Java UI - Property" uiTabName="UI">
+            <GroupDisplayName>Java UI</GroupDisplayName>
+            <ObjectTypeMapping objectType="Property"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.tabname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.customcontroltype"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.controltype"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.includelabel"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.labeltext"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.navigator.identifier"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.navigator.headingtext"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.excludecontrol"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.navigator.include"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.textarea.rows"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="java.ui.entity" groupName="Java UI - Entity" uiTabName="UI">
+            <GroupDisplayName>Java UI</GroupDisplayName>
+            <ObjectTypeMapping objectType="Entity"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.tree.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.icon"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.datapanel.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.navigationtreeutil.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.util.packagename"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="java.ui.module" groupName="Java UI - Module/Project" uiTabName="UI">
+            <GroupDisplayName>Java UI</GroupDisplayName>
+            <ObjectTypeMapping objectType="Project"/>
+            <ObjectTypeMapping objectType="Module"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.datapanel.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.main.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.project.icon"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.navigationtreeutil.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="ui.util.packagename"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="xml.property" groupName="XML - Property" uiTabName="XML">
+            <GroupDisplayName>XML</GroupDisplayName>
+            <ObjectTypeMapping objectType="Property"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.attribute"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.attributevalues"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.entitydata"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.cdata"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.combinedlistname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.valueattribute"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.attribute.storage.format"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="xml.entity" groupName="XML - Entity" uiTabName="XML">
+            <GroupDisplayName>XML</GroupDisplayName>
+            <ObjectTypeMapping objectType="Entity"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.documentroot"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.ui.defaultextension"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.xmlreader.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.has.no.persistable.properties"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.attribute.storage.format"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.entity.storage.format"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="java.property" groupName="Java - Property" uiTabName="Property">
+            <GroupDisplayName>General</GroupDisplayName>
+            <ObjectTypeMapping objectType="Property"/>
+            <AttributeDefinitionReference attributeDefinitionCode="entity.property.businessid"/>
+            <AttributeDefinitionReference attributeDefinitionCode="property.relation.backingfinder"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.defaultvalue"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.variablename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.getmethodname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.setmethodname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.addmethodname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.removemethodname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.invalidatemethodname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.calculationmethodname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.parentmethodname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.exclude"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="dabase.index" groupName="DB - Index" uiTabName="Database">
+            <GroupDisplayName>Database</GroupDisplayName>
+            <ObjectTypeMapping objectType="Index"/>
+            <AttributeDefinitionReference attributeDefinitionCode="db.tablespacename"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="database.entity" groupName="DB - Entity" uiTabName="Database">
+            <GroupDisplayName>Database</GroupDisplayName>
+            <ObjectTypeMapping objectType="Entity"/>
+            <AttributeDefinitionReference attributeDefinitionCode="db.tablespacename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="storage.physicalname"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="database.property" groupName="DB - Property" uiTabName="Database">
+            <GroupDisplayName>Database</GroupDisplayName>
+            <ObjectTypeMapping objectType="Property"/>
+            <AttributeDefinitionReference attributeDefinitionCode="db.sequence.name"/>
+            <AttributeDefinitionReference attributeDefinitionCode="storage.physicalname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="storage.longtext"/>
+            <AttributeDefinitionReference attributeDefinitionCode="property.transient"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="java.entity" groupName="Java - Entity" uiTabName="Java">
+            <GroupDisplayName>General</GroupDisplayName>
+            <ObjectTypeMapping objectType="Entity"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.abstract"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.classname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.parentclassname"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.interfaces"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="java.module" groupName="Java - Module/Project" uiTabName="Java">
+            <GroupDisplayName>General</GroupDisplayName>
+            <ObjectTypeMapping objectType="Module"/>
+            <ObjectTypeMapping objectType="Project"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.pojo.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="application.preference.root"/>
+            <AttributeDefinitionReference attributeDefinitionCode="application.util.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="application.properties.name"/>
+            <AttributeDefinitionReference attributeDefinitionCode="application.data.folder"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="xml.module" groupName="XML - Module/Project" uiTabName="XML">
+            <GroupDisplayName>XML</GroupDisplayName>
+            <ObjectTypeMapping objectType="Project"/>
+            <ObjectTypeMapping objectType="Module"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.xmlreader.packagename"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.attribute.storage.format"/>
+            <AttributeDefinitionReference attributeDefinitionCode="xml.entity.storage.format"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="db.module" groupName="DB - Module/Project" uiTabName="Database">
+            <GroupDisplayName>Database</GroupDisplayName>
+            <ObjectTypeMapping objectType="Project"/>
+            <ObjectTypeMapping objectType="Module"/>
+            <AttributeDefinitionReference attributeDefinitionCode="java.dao.packagename"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="jasper.reports.entity" groupName="Jasper Reports - Entity" uiTabName="UI">
+            <GroupDisplayName>Jasper Reports</GroupDisplayName>
+            <ObjectTypeMapping objectType="Entity"/>
+            <AttributeDefinitionReference attributeDefinitionCode="jasper.reports.packagename"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="jasper.reports.property" groupName="Jasper Reports - Property" uiTabName="UI">
+            <GroupDisplayName>Jasper Reports</GroupDisplayName>
+            <ObjectTypeMapping objectType="Property"/>
+            <AttributeDefinitionReference attributeDefinitionCode="jasper.reports.exclude"/>
+            <AttributeDefinitionReference attributeDefinitionCode="jasper.reports.use.subreport"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="jasper.reports.module" groupName="Jasper Reports - Module/Project" uiTabName="UI">
+            <GroupDisplayName>Jasper Reports</GroupDisplayName>
+            <ObjectTypeMapping objectType="Module"/>
+            <ObjectTypeMapping objectType="Project"/>
+            <AttributeDefinitionReference attributeDefinitionCode="jasper.reports.packagename"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="project" groupName="Project - Project" uiTabName="Project">
+            <GroupDisplayName>Project Information</GroupDisplayName>
+            <ObjectTypeMapping objectType="Project"/>
+            <AttributeDefinitionReference attributeDefinitionCode="group.id"/>
+            <AttributeDefinitionReference attributeDefinitionCode="artifact.id"/>
+        </AttributeGroup>
+        <AttributeGroup groupCode="project.module" groupName="Project - Module" uiTabName="Project">
+            <GroupDisplayName>Project</GroupDisplayName>
+            <ObjectTypeMapping objectType="Module"/>
+            <AttributeDefinitionReference attributeDefinitionCode="module.id"/>
+        </AttributeGroup>
+        <AttributeDefinition attributeCode="java.dao.packagename" attributeName="DAO Query Package Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Query Package Name</AttributeDisplayName>
+            <Description><![CDATA[Identifies the package for map Result Query objcets.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="db.sequence.name" attributeName="DB Sequence Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Sequence Name</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="db.tablespacename" attributeName="DB Tablespace Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Tablespace Name</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.addmethodname" attributeName="Java Add Method Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Add Method Name</AttributeDisplayName>
+            <Description><![CDATA[If this property represents a Collection of objects, this is the name of the method used to add to that collection.  It is not used if the Property Type is a simple Attribute.  If blank, a value will be calculated from the Property Name.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.calculationmethodname" attributeName="Java Calculation Method Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Calculation Method Name</AttributeDisplayName>
+            <Description><![CDATA[This is the name of the method used to calculate the value of this property if this property is a calculated value and is cached; it is not used otherwise.  (A property that is calculated but is not cached will perform the calculation in the getter.)  If blank, one will be generated from the Property Name.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.classname" attributeName="Java Class Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Class Name</AttributeDisplayName>
+            <Description><![CDATA[The name of the basic POJO class for this entity.  If blank, one will be calculated from the Entity Name.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.dao.query.buildinmethod" attributeName="Java DAO Build Query In Method" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Build Query In Method</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.dao.runquerymethodname" attributeName="Java DAO Run Query Method Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Run Query Method Name</AttributeDisplayName>
+            <Description><![CDATA[The name of the method used to run the query for this selector.  If blank, one will be generated from the selector name.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.defaultvalue" attributeName="Java Default Value" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Default Value</AttributeDisplayName>
+            <Description><![CDATA[Indicates the default value for this property.  If left blank, no default value is explicitly assigned.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.getmethodname" attributeName="Java Getter" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Getter</AttributeDisplayName>
+            <Description><![CDATA[The name of the method used to retreive the value of this property.  If blank, one will be generated from the Property Name.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.invalidatemethodname" attributeName="Java Invalidate Collection Method Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Invalidate Collection Method Name</AttributeDisplayName>
+            <Description><![CDATA[If this property represents a Collection of objects, this is the name of the method used to reset that collection.  It is not used if the Property Type is a simple Attribute.  If blank, a value will be calculated from the Property Name.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.abstract" attributeName="Java Is Abstract" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Is Abstract</AttributeDisplayName>
+            <Description><![CDATA[Indicates whether or not this POJO should be maked as abstract.  Typically, this should not be checked, as most POJOs are not abstract.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.packagename" attributeName="Java Package Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Package Name</AttributeDisplayName>
+            <Description><![CDATA[The name of the package for standard Java classes (POJOs) created from Logical Entities.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.parentclassname" attributeName="Java Parent Class Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Parent Class Name</AttributeDisplayName>
+            <Description><![CDATA[This is the name of the parent class of this Java POJO Class.  Typically, this value should be left blank; most POJOs do not have a parent class.  This value is ignored if the entity indicates another entity as its parent.  If present, it should include the fully qualified class name (including package).]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.parentmethodname" attributeName="Java Parent Method Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Parent Method Name</AttributeDisplayName>
+            <Description><![CDATA[Used for lists of children; this is the name of the method used to assign the parent to the child object.  If blank, no parent assignation will happen.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.removemethodname" attributeName="Java Remove Method Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Remove Method Name</AttributeDisplayName>
+            <Description><![CDATA[If this property represents a Collection of objects, this is the name of the method used to remove an entry from that collection.  It is not used if the Property Type is a simple Attribute.  If blank, a value will be calculated from the Property Name.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.setsparent" attributeName="Java Sets Parent" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Sets Parent</AttributeDisplayName>
+            <Description><![CDATA[Used to provide navigation to the parent.  Should only be used when the child list is of the same type as this object (a recursive tree). ]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.setmethodname" attributeName="Java Setter" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Setter</AttributeDisplayName>
+            <Description><![CDATA[The name of the method used to assign the value of this property.  If blank, one will be generated from the Property Name.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.anchor" attributeName="Java Swing Anchor Position" attributeType="property" isMultiValued="false" propertyCode="_gridbagposition">
+            <AttributeDisplayName>Anchor Position</AttributeDisplayName>
+            <Description><![CDATA[Anchor Position.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.fill" attributeName="Java Swing Control Fill" attributeType="property" isMultiValued="false" propertyCode="_controlfill">
+            <AttributeDisplayName>Control Fill</AttributeDisplayName>
+            <Description><![CDATA[How the control should fill the space. If blank, the default is HORIZONTAL.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.customcontroltype" attributeName="Java Swing Custom Control Class" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Custom Control Class</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.icon" attributeName="Java Swing Entity Icon" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Icon</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.hweight" attributeName="Java Swing Horizontal Growth Weight" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Horizontal Growth Weight</AttributeDisplayName>
+            <Description><![CDATA[Horizonal Growth Weight]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.hpad" attributeName="Java Swing Horizontal Padding" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Horizontal Padding</AttributeDisplayName>
+            <Description><![CDATA[The horizontal padding for a Java control.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.hspan" attributeName="Java Swing Horizontal Span" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Horizontal Span</AttributeDisplayName>
+            <Description><![CDATA[Horizontal Span]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.swing.position.insets.bottom" attributeName="Java Swing Insets Bottom" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Bottom Margin</AttributeDisplayName>
+            <Description><![CDATA[The bottom margin for a swing control.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.swing.position.insets.left" attributeName="Java Swing Insets Left" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Left Margin</AttributeDisplayName>
+            <Description><![CDATA[The left margin for a swing control.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.swing.position.insets.right" attributeName="Java Swing Insets Right" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Right Margin</AttributeDisplayName>
+            <Description><![CDATA[The right margin for a swing control.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.swing.position.insets.top" attributeName="Java Swing Insets Top" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Top Margin</AttributeDisplayName>
+            <Description><![CDATA[The top margin for a swing control.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.project.icon" attributeName="Java Swing Project Icon" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Project Icon</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.vweight" attributeName="Java Swing Vertical Growth Weight" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Vertical Growth Weight</AttributeDisplayName>
+            <Description><![CDATA[Vertical Growth Weight]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.vpad" attributeName="Java Swing Vertical Padding" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Vertical Padding</AttributeDisplayName>
+            <Description><![CDATA[The vertical padding for a Java control.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.vspan" attributeName="Java Swing Vertical Span" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Vertical Span</AttributeDisplayName>
+            <Description><![CDATA[Vertical Span]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.x" attributeName="Java Swing X Position" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>X Position</AttributeDisplayName>
+            <Description><![CDATA[X Position]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.position.y" attributeName="Java Swing Y Position" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Y Position</AttributeDisplayName>
+            <Description><![CDATA[Y Position]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.datapanel.packagename" attributeName="Java UI Data Panel Package Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Data Panel Package Name</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.main.packagename" attributeName="Java UI Main Window Package Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Main Window Package name</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.navigationtreeutil.packagename" attributeName="Java UI Navigation Tree Utilities Package Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Navigation Tree Utilities Package Name</AttributeDisplayName>
+            <Description><![CDATA[This is the package name for utility classes associated with a Java Navigation Tree UI.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.util.packagename" attributeName="Java UI Utilities Package Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>UI Utilities Package Name</AttributeDisplayName>
+            <Description><![CDATA[The package for general ui utilities.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.variablename" attributeName="Java Variable Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Variable Name</AttributeDisplayName>
+            <Description><![CDATA[The name of the class member variable for this property.  If blank, one will be generated from the Property Name.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="entity.property.businessid" attributeName="Property Entity Business Identifier" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Entity Business Identifier</AttributeDisplayName>
+            <Description><![CDATA[Indicates wheter or not this property is the business identifier for an entity.  A business identifier is like a primary key, except it is user-entered as opposed to system-generated.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="property.relation.backingfinder" attributeName="Property Related Finder Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Related Finder Name</AttributeDisplayName>
+            <Description><![CDATA[This is the name of the finder method that is used to back this relationship.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="storage.longtext" attributeName="Storage Longtext" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Store as Long Text</AttributeDisplayName>
+            <Description><![CDATA[Whether or not this property should be stored in persistant storage as long text (typically a CLOB for database persitant storage).]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="storage.physicalname" attributeName="Storage Physical Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Physical Name</AttributeDisplayName>
+            <Description><![CDATA[The name of the entity/property as it is found in physical storage.  If blank, one will be calculated.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="property.transient" attributeName="Storage Transient" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Transient</AttributeDisplayName>
+            <Description><![CDATA[If true, this property will not be written to persistent storage]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.controltype" attributeName="UI Control Type" attributeType="property" isMultiValued="false" propertyCode="_controltype">
+            <AttributeDisplayName>UI Control Type</AttributeDisplayName>
+            <Description><![CDATA[The type of control to use in a UI.  If blank, one will be determined from the data type.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.excludecontrol" attributeName="UI Exclude From UI" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Exclude From UI</AttributeDisplayName>
+            <Description><![CDATA[If checked, this property will not have an editing control appear in a UI]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.format" attributeName="UI Format" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Format</AttributeDisplayName>
+            <Description><![CDATA[The format used for displaying the property in a UI text control.  The format, if specified, should adhere to SimpleDataFormat (for Dates) or DecimalFormat (for numbers) standards.  If blank, a default format will be used.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.navigator.include" attributeName="UI Include In Navigator" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Include In Navigator</AttributeDisplayName>
+            <Description><![CDATA[Used to indicate whether or not an attribute should be included in the navigator tree instead of in the panel to the left.  In addition to having this checked, the "Entity Type" must be populated with a referenced entity.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.includelabel" attributeName="UI Include Label" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Include Label</AttributeDisplayName>
+            <Description><![CDATA[Whether or not to create the standard label for a UI control.  If not specified, the default is false for a CUSTOM UI control, and true for others.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.labeltext" attributeName="UI Label Text" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Label Text</AttributeDisplayName>
+            <Description><![CDATA[The text for the GUI Label.  If blank, the Property Name will be used.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.navigator.identifier" attributeName="UI Navigator Identifier" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Navigator Identifier</AttributeDisplayName>
+            <Description><![CDATA[Used to indicate whether or not the attribute should populate the text of a node in a navigator tree.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.navigator.headingtext" attributeName="UI Navigator List Heading Text" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Navigator List Heading Test</AttributeDisplayName>
+            <Description><![CDATA[Used to indicate whether the list attribute should have a header node in a navigator tree.  If blank, no node will be used.  If it exists, the text of the node will the the value of the attribute.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.tabname" attributeName="UI Tab Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Tab Name</AttributeDisplayName>
+            <Description><![CDATA[The name of the tab on which to out this field.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="ui.tree.packagename" attributeName="UI Tree Package Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Tree Package Name</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.attributevalues" attributeName="XML Attribute Valid Values" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Valid Values</AttributeDisplayName>
+            <Description><![CDATA[Provides a listing of values for an attribute.  Valid data is CDATA, NMTOKEN, NMTOKENS, ID, IDREF, IDREFS, ENTITY, ENTITIES, (a | b | c), or NOTATION (x | y)]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.combinedlistname" attributeName="XML Combined List Property Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Combined List Property Name</AttributeDisplayName>
+            <Description><![CDATA[Used when different children should be combined into a single list in the parent object.  (Used for declarative-language XMLs, where the order of different types of children indicate different execution items).]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.defaultextension" attributeName="XML File Default Extension" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Default Extension</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.attribute" attributeName="XML Is Attribute" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Is Attribute</AttributeDisplayName>
+            <Description><![CDATA[If checked, this field will be treated as an attribute of the parent tag, not as a sub-tag thereof.  (It will appear as the <TAG attribute="value" /> instead of <TAG><ATTRIBUTE>value</ATTRIBUTE></TAG>)]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.documentroot" attributeName="XML Is Document Root" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Is Document Root</AttributeDisplayName>
+            <Description><![CDATA[Used to indicate if this is the root of the XML document.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.entitydata" attributeName="XML Is Entity Data" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Is Entity Data</AttributeDisplayName>
+            <Description><![CDATA[If checked, this represents that this data comes from within the parent tag instead of from within a sub-tag.  (It will appear as the value1 in <TAG><SUB_TAG>value</SUB_TAG>value1</TAG>).
+]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.xmlreader.packagename" attributeName="XML Reader Package Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>XML Reader Package Name</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.valueattribute" attributeName="XML Value Attribute Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Value Attribute Name</AttributeDisplayName>
+            <Description><![CDATA[Use when a property's value comes from a single attribute of a child element.  This is the name of the XML attribute to read.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.cdata" attributeName="XML Write As CDATA" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Write as CDATA</AttributeDisplayName>
+            <Description><![CDATA[Whether or not to write the field as a CDATA field.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.attribute.storage.format" attributeName="XML Attribute Storage Format" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>XML Attribute Storage Format</AttributeDisplayName>
+            <Description><![CDATA[XML Attributes can have different storage formats from the entity.  This is used to define the storage format for XML attributes; XML entities use the default storage format listed on the module itself.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.entity.storage.format" attributeName="XML Entity Storage Format" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>XML Entity Storage Format</AttributeDisplayName>
+            <Description><![CDATA[This is used to define the storage format for XML Entities, overriding the default storage format listed on the module itself.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.ui.textarea.rows" attributeName="Java Swing Text Area Row Count" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Text Area Row Count</AttributeDisplayName>
+            <Description><![CDATA[If the control is a text area, this indicates how many rows should the text area display.  If empty, the text area will grow to its preferred size based on the text contents.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="application.preference.root" attributeName="Java Application Preference Root Node" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Application Preference Root Node</AttributeDisplayName>
+            <Description><![CDATA[Indicates the root node for the application in the Java Preferences API.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="application.util.packagename" attributeName="Java Application Utilities Package" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Application Utilities Package</AttributeDisplayName>
+            <Description><![CDATA[Utilities package for the application]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="application.properties.name" attributeName="Application Properties Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Application Properties Name</AttributeDisplayName>
+            <Description><![CDATA[The name of the properties file underneath the Application Data Folder in which to store application preferences]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="application.data.folder" attributeName="Application Data Folder" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Application Data Folder</AttributeDisplayName>
+            <Description><![CDATA[The name of the application data folder.  This is located underneath the user home directory]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.pojo.exclude" attributeName="Java Exclude From POJO" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Exclude from POJO</AttributeDisplayName>
+            <Description><![CDATA[If checked, this property will not be present in the generated POJO (it plays a role other than defining a member variable in a Java class)]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="xml.has.no.persistable.properties" attributeName="XML Has No Persistable Properties" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Has No Persistable Properties</AttributeDisplayName>
+            <Description><![CDATA[If checked, no attempt to have an XML Persister for this entity will be made.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="java.interfaces" attributeName="Java Interfaces" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Interfaces Implemented</AttributeDisplayName>
+            <Description><![CDATA[A comma-separated list of fully-qualified interfaces implemented by this entity.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="jasper.reports.packagename" attributeName="Jasper Reports Template Package Name" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Template Package Name</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="jasper.reports.exclude" attributeName="Jasper Reports Exclude From Report" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Exclude From Report</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="jasper.reports.use.subreport" attributeName="Jasper Reports Use Subreport" attributeType="boolean" isMultiValued="false">
+            <AttributeDisplayName>Use Subreport</AttributeDisplayName>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="group.id" attributeName="Project Group ID" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Group ID</AttributeDisplayName>
+            <Description><![CDATA[The namespace describingthe group to which this project belongs.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="artifact.id" attributeName="Project Artifact ID" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Artifact ID</AttributeDisplayName>
+            <Description><![CDATA[The artifact id of this project.]]></Description>
+        </AttributeDefinition>
+        <AttributeDefinition attributeCode="module.id" attributeName="Module ID" attributeType="text" isMultiValued="false">
+            <AttributeDisplayName>Module ID</AttributeDisplayName>
+            <Description><![CDATA[A short module identifier to be used in namespaces.]]></Description>
+        </AttributeDefinition>
+    </AdministrativeData>
+    <AttributeInstance attributeDefinitionCode="group.id" attributeType="text" isMultiValued="false">
+        <AttributeValue>
+            <ValueString>org.ldram</ValueString>
+        </AttributeValue>
+    </AttributeInstance>
+    <AttributeInstance attributeDefinitionCode="artifact.id" attributeType="text" isMultiValued="false">
+        <AttributeValue>
+            <ValueString>ldram-desktop</ValueString>
+        </AttributeValue>
+    </AttributeInstance>
+</Project>

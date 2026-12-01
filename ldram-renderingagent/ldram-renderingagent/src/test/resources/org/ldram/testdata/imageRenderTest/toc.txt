@@ -1,0 +1,16 @@
+BG.png
+biography.png
+esoterica.png
+FrameLandscape.png
+FramePortrait.png
+gardens.png
+history.png
+hobbies.png
+imagea.jpg
+imageb.jpg
+imagec.jpg
+nature.png
+photography.png
+science.png
+travel.png
+titlecard.png

@@ -1,0 +1,378 @@
+<!-- Source -->
+<syntax> ::= <header> <top_level_statement_list_prime> *EOF*;
+
+<header> ::= <header_statement> ";" <header>
+        | "";
+
+<header_statement> ::= <use_statement>
+        | <scene_statement>;
+
+<use_statement> ::= "#USE" *STRING_LITERAL*;
+
+<scene_statement> ::= "#SCENE" *STRING_LITERAL*;
+
+<top_level_statement_list_prime> ::= <top_level_statement> <top_level_statement_list_prime>
+        | "";
+
+<top_level_statement> ::= <top_level_statement_list>
+        | <module_def>
+        | <function_def>
+        | <class_def>
+        | <top_level_animation_statement>;
+
+<top_level_statement_list> ::= "{" <top_level_statement_list_prime> "}";
+
+<module_def> ::= "@module" <identifier> <module_statement_list>;
+
+<identifier> ::= *IDENTIFIER*;
+
+<module_statement_list> ::= "{" <module_statement_list_prime> "}";
+
+<module_statement_list_prime> ::= <module_statement> <module_statement_list_prime>
+        | "";
+
+<module_statement> ::= <module_statement_list>
+        | <function_def>;
+
+<function_def> ::= "@function" <type> <identifier> <formal_parameters> <function_statement_list>;
+
+<type> ::= *LANGUAGE_TYPES*;
+
+<formal_parameters> ::= "(" <formal_parameters_prime> ")";
+
+<formal_parameters_prime> ::= <formal_parameter> <formal_parameters_double_prime>
+        | "";
+
+<formal_parameter> ::= <type> <identifier>;
+
+<formal_parameters_double_prime> ::= "," <formal_parameters_prime>
+        | "";
+
+<function_statement_list> ::= "{" <function_statement_list_prime> "}";
+
+<function_statement_list_prime> ::= <function_statement> <function_statement_list_prime>
+        | "";
+
+<function_statement> ::= <function_statement_list>
+        | <if_statement>
+        | <while_statement>
+        | <do_statement>
+        | <function_statement_prime> ";";
+
+<if_statement> ::= "if" "(" <logical_or_statement> ")" <function_statement_list> <else_statement>;
+
+<logical_or_statement> ::= <logical_and_statement> <logical_or_prime>;
+
+<logical_and_statement> ::= <equality_statement> <logical_and_prime>;
+
+<equality_statement> ::= <argument> <equality_prime>;
+
+<argument> ::= <non_number_constant>
+        | <add_expr>
+        | <argument_time_expr>
+        | <eos_expr>
+        | <frame_expr>;
+
+<non_number_constant> ::= <point_const>
+        | <transform_const>
+        | <rotation_const>
+        | <line_const>
+        | <optional_line_const>
+        | <triangle_const>
+        | <quadrilateral_const>
+        | <scale_const>
+        | <null_const>
+        | <string_const>;
+
+<point_const> ::= "!{" <add_expr> "," <add_expr> "," <add_expr> "}";
+
+<add_expr> ::= <mult_expr> <add_expr_prime>;
+
+<mult_expr> ::= <exponent_expr> <mult_expr_prime>;
+
+<exponent_expr> ::= <grouping> <exponent_expr_prime>;
+
+<grouping> ::= "(" <add_expr> ")"
+        | <atomic>;
+
+<atomic> ::= <num_const>
+        | <identifier_value>
+        | <function_call>;
+
+<num_const> ::= <negative_numeric>
+        | <numeric>;
+
+<negative_numeric> ::= "-" <numeric>;
+
+<numeric> ::= *INTEGER_LITERAL*
+        | *FLOATING_POINT_LITERAL*;
+
+<identifier_value> ::= <identifier_path> <identifier_value_prime>;
+
+<identifier_path> ::= <identifier> <identifier_path_prime>;
+
+<identifier_path_prime> ::= "::" <identifier_path>
+        | "";
+
+<identifier_value_prime> ::= "." <method_identifier> <argument_list>
+        | "";
+
+<method_identifier> ::= <identifier> <method_identifier_prime>;
+
+<method_identifier_prime> ::= "." <identifier>
+        | "";
+
+<argument_list> ::= "(" <argument_list_prime> ")";
+
+<argument_list_prime> ::= <argument> <argument_list_double_prime>
+        | "";
+
+<argument_list_double_prime> ::= "," <argument> <argument_list_double_prime>
+        | "";
+
+<function_call> ::= "@" <method_identifier> <argument_list>;
+
+<exponent_expr_prime> ::= <power_op> <exponent_expr>
+        | "";
+
+<power_op> ::= "^";
+
+<mult_expr_prime> ::= <multiplier> <mult_expr>
+        | "";
+
+<multiplier> ::= <multiply_op>
+        | <divide_op>
+        | <modulus_op>;
+
+<multiply_op> ::= "*";
+
+<divide_op> ::= "/";
+
+<modulus_op> ::= "%";
+
+<add_expr_prime> ::= <adder> <add_expr>
+        | "";
+
+<adder> ::= <add_op>
+        | <subtract_op>;
+
+<add_op> ::= "+";
+
+<subtract_op> ::= "-";
+
+<transform_const> ::= <matrix_const>
+        | <transform_data_const>;
+
+<matrix_const> ::= "#{" <add_expr> "," <add_expr> "," <add_expr> "," <add_expr> "," <add_expr> "," <add_expr> "," <add_expr> "," <add_expr> "," <add_expr> "," <add_expr> "," <add_expr> "," <add_expr> "}";
+
+<transform_data_const> ::= "<" <point> "," <rotation> "," <scale> ">";
+
+<point> ::= <identifier_value>
+        | <point_const>
+        | <function_call>;
+
+<rotation> ::= <identifier_value>
+        | <rotation_const>
+        | <function_call>;
+
+<rotation_const> ::= "@{" <add_expr> "," <add_expr> "," <add_expr> "}";
+
+<scale> ::= <identifier_value>
+        | <scale_const>
+        | <function_call>;
+
+<scale_const> ::= "${" <add_expr> "," <add_expr> "," <add_expr> "}";
+
+<null_const> ::= "null";
+
+<string_const> ::= *STRING_LITERAL*;
+
+<argument_time_expr> ::= "&{" <add_expr> <time_expr_prime> "}";
+
+<time_expr_prime> ::= ":" <add_expr> <time_expr_double_prime>
+        | "";
+
+<time_expr_double_prime> ::= ":" <add_expr>
+        | "";
+
+<frame_expr> ::= "&" <add_expr>;
+
+<equality_prime> ::= <conditional> <equality_statement>
+        | "";
+
+<conditional> ::= <less_than_op>
+        | <greater_than_op>
+        | <less_than_equals_op>
+        | <greater_than_equals_op>
+        | <equals_op>
+        | <not_equals_op>;
+
+<less_than_op> ::= "<";
+
+<greater_than_op> ::= ">";
+
+<less_than_equals_op> ::= "<=";
+
+<greater_than_equals_op> ::= ">=";
+
+<equals_op> ::= "=="
+        | "=";
+
+<not_equals_op> ::= "!="
+        | "<>";
+
+<logical_and_prime> ::= <logical_and_op> <logical_and_statement>
+        | "";
+
+<logical_and_op> ::= "AND"
+        | "&&";
+
+<logical_or_prime> ::= <logical_or> <logical_or_statement>
+        | "";
+
+<logical_or> ::= <logical_or_op>
+        | <logical_xor_op>;
+
+<logical_or_op> ::= "OR"
+        | "||";
+
+<logical_xor_op> ::= "XOR";
+
+<else_statement> ::= "else" <else_statement_prime>
+        | "";
+
+<else_statement_prime> ::= <if_statement>
+        | <function_statement_list>;
+
+<while_statement> ::= "while" "(" <logical_or_statement> ")" <function_statement_list>;
+
+<do_statement> ::= "do" <function_statement_list> "while" "(" <logical_or_statement> ")";
+
+<function_statement_prime> ::= <assignment_statement>
+        | <return_statement>;
+
+<assignment_statement> ::= <assignment_with_type>
+        | <assignment_without_type>;
+
+<assignment_with_type> ::= <type> <assignment_without_type>;
+
+<assignment_without_type> ::= <identifier_path> "=" <argument>;
+
+<return_statement> ::= "return" <argument>;
+
+<class_def> ::= "@class" <identifier> <class_statement_list>;
+
+<class_statement_list> ::= "{" <class_statement_list_prime> "}";
+
+<class_statement_list_prime> ::= <class_statement> <class_statement_list_prime>
+        | "";
+
+<class_statement> ::= <member_def>
+        | <method_def>
+        | <function_def>;
+
+<member_def> ::= "@" <type> <identifier> ";";
+
+<method_def> ::= "@method" <identifier> <formal_parameters> <method_statement_list>;
+
+<method_statement_list> ::= "{" <method_statement_list_prime> "}";
+
+<method_statement_list_prime> ::= <method_statement> <method_statement_list_prime>
+        | "";
+
+<method_statement> ::= <method_statement_list>
+        | <animation_statement>;
+
+<animation_statement> ::= <time_expr> <animation_statement_prime> ";";
+
+<time_expr> ::= <add_expr> <time_expr_prime>
+        | <argument_time_expr>
+        | <frame_expr>;
+
+<animation_statement_prime> ::= <shift_statement>
+        | <rotate_statement>
+        | <scale_statement>
+        | <transform_statement>
+        | <translate_statement>
+        | <show_statement>
+        | <hide_statement>
+        | <color_statement>
+        | <add_statement>
+        | <remove_statement>
+        | <object_call_statement>;
+
+<shift_statement> ::= "SHIFT" "(" <identifier_path> "," <point> "," <time_or_eos_expr> <absolute> ")";
+
+<time_or_eos_expr> ::= <time_expr>
+        | <eos_expr>;
+
+<eos_expr> ::= "EOS";
+
+<absolute> ::= "," <absolute_prime>
+        | "";
+
+<absolute_prime> ::= "ABSOLUTE";
+
+<rotate_statement> ::= "ROTATE" "(" <identifier_path> "," <rotation> "," <time_or_eos_expr> <absolute> ")";
+
+<scale_statement> ::= "SCALE" "(" <identifier_path> "," <scale> "," <time_or_eos_expr> <absolute> ")";
+
+<transform_statement> ::= "TRANSFORM" "(" <identifier_path> "," <function_call> "," <time_or_eos_expr> ")";
+
+<translate_statement> ::= "TRANSLATE" "(" <identifier_path> "," <transform_data> "," <time_or_eos_expr> <absolute> ")";
+
+<transform_data> ::= <transform_const>
+        | <identifier_value>;
+
+<show_statement> ::= "SHOW" "(" <identifier_path> "," <time_or_eos_expr> ")";
+
+<hide_statement> ::= "HIDE" "(" <identifier_path> "," <time_or_eos_expr> ")";
+
+<color_statement> ::= "COLOR" "(" <identifier_path> "," <add_expr> "," <time_or_eos_expr> ")";
+
+<add_statement> ::= "ADD" "(" <identifier_path> "," <identifier_path> "," <identifier> ")";
+
+<remove_statement> ::= "REMOVE" "(" <identifier_path> "," <identifier> ")";
+
+<object_call_statement> ::= <identifier_path> "." <method_identifier> <argument_list>;
+
+<top_level_animation_statement> ::= <time_expr> <top_level_animation_statement_prime> ";";
+
+<top_level_animation_statement_prime> ::= <shift_statement>
+        | <rotate_statement>
+        | <scale_statement>
+        | <transform_statement>
+        | <translate_statement>
+        | <show_statement>
+        | <hide_statement>
+        | <color_statement>
+        | <add_statement>
+        | <remove_statement>
+        | <object_call_statement>
+        | <end_statement>;
+
+<line> ::= <identifier_value>
+        | <line_const>
+        | <function_call>;
+        
+<line_const> ::= "/<" <point> "," <point> ">"
+
+<optional_line> ::= <identifier_value>
+        | <optional_line_const>
+        | <function_call>;
+
+<optional_line_const> ::= "%<" <point> "," <point> "," <point> "," <point> ">"
+
+<triangle> ::= <identifier_value>
+        | <triangle_const>
+        | <function_call>;
+
+<triangle_const> ::= "/<" <point> "," <point> "," <point> ">"
+
+<quadrilateral> ::= <identifier_value>
+        | <quadrilateral_const>
+        | <function_call>;
+
+<quadrilateral_const> ::= "/<" <point> "," <point> "," <point> "," <point> ">"
+
+<end_statement> ::= "END";

@@ -1,0 +1,50 @@
+#SCENE "TsHouse.mpd";
+
+//Start
+0 SHIFT (CAMERA, !{-930,-248,-620}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{-410,-248,-300}, &1, ABSOLUTE);
+
+//Position 1 -- looking at side door
+0 SHIFT (CAMERA, !{-930,-248,60}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{-380,-264,60}, &1, ABSOLUTE);
+
+//Position 2 -- standing inside side door
+0 SHIFT (CAMERA, !{-440,-264,60}, &1, ABSOLUTE);
+
+//Position 3 -- turning to look into the kitchen
+0 SHIFT (CAMERA_LOOKAT, !{-390,-264,280}, &1, ABSOLUTE);
+
+//Position 4 -- getting into the kitchen and looking down the counter
+0 SHIFT (CAMERA, !{-380,-264,220}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{-70,-264,220}, &1, ABSOLUTE);
+
+//Position 5 -- looking at the stove and back
+0 SHIFT (CAMERA_LOOKAT, !{-350,-264,160}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{-70,-264,220}, &1, ABSOLUTE);
+
+//Position 6 -- moving to the dining room
+0 SHIFT (CAMERA, !{-270,-264,220}, &1, ABSOLUTE);
+0 SHIFT (CAMERA, !{-150,-264,220}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{-90,-264,10}, &1, ABSOLUTE);
+
+//Position 7 -- moving to the living room
+0 SHIFT (CAMERA, !{-100,-264,10}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{-240,-264,-240}, &1, ABSOLUTE);
+
+//Position 8 -- moving into the living room
+0 SHIFT (CAMERA, !{-140,-264,-140}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{-440,-264,-140}, &1, ABSOLUTE);
+
+//Position 9 -- looking around living room
+0 ROTATE (CAMERA, @{0,0,180}, &1);
+0 SHIFT (CAMERA, !{-330,-264,-140}, &1, ABSOLUTE);
+
+//Position 10 -- looking at the front door
+0 SHIFT (CAMERA, !{-140,-264,-140}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{40,-264,-300}, &1, ABSOLUTE);
+
+//Position 11a -- going to the hallway
+0 SHIFT (CAMERA_LOOKAT, !{-50,-264,70}, &1, ABSOLUTE);
+//Position 11b -- going to the hallway
+0 SHIFT (CAMERA, !{-130,-264,80}, &1, ABSOLUTE);
+0 SHIFT (CAMERA_LOOKAT, !{40,-264,-300}, &1, ABSOLUTE);
